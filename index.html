@@ -15,12 +15,8 @@
 <div class="dados">
 <div class="linha"><label for="nome">Nome (*):</label><input id="nome" name="nome" required maxlength="160" autocapitalize="characters"></div>
 <div class="linha"><label for="cpf">CPF (*):</label><input id="cpf" name="cpf" required inputmode="numeric" maxlength="14" placeholder="000.000.000-00"></div>
-<div class="linha lotacao"><div class="rotulo">Órgão de Lotação (*):</div><div class="hierarquia">
-<label for="secretaria">Secretaria (*)</label><select id="secretaria" name="secretaria" required></select>
-<label for="departamento">Departamento</label><select id="departamento" name="departamento" disabled></select>
-<label for="divisao">Divisão</label><select id="divisao" name="divisao" disabled></select>
-<label for="servico">Serviço</label><select id="servico" name="servico" disabled></select>
-</div></div>
+<div class="linha"><label for="orgao">Órgão de Lotação (*):</label><select id="orgao" name="orgao" required></select></div>
+<div class="linha"><label for="setor">Setor (*):</label><select id="setor" name="setor" required disabled></select></div>
 <div class="linha"><label for="funcao">Função (*):</label><input id="funcao" name="funcao" required maxlength="160" autocapitalize="characters"></div>
 <div class="linha"><label for="telefone">Telefone para contato (*):</label><input id="telefone" name="telefone" type="tel" required maxlength="15" placeholder="(13) 90000-0000"></div>
 </div>
@@ -29,7 +25,7 @@
 <p class="clausula">O código secreto (senha) a ser escolhido pelo usuário e gravado no sistema é de uso pessoal, intransferível e de conhecimento exclusivo.</p>
 <p class="clausula">É da inteira responsabilidade do usuário todo e qualquer prejuízo causado pelo fornecimento de sua senha pessoal a terceiros, independentemente do motivo.</p>
 <p>O Decreto Municipal acima citado encontra-se disponível na íntegra em:<br><a href="http://qr.cubatao.sp.gov.br/dgtt/nps" target="_blank" rel="noopener noreferrer">http://qr.cubatao.sp.gov.br/dgtt/nps</a></p>
-<label class="aceite"><input type="checkbox" id="aceite" required><strong>Estando ciente das responsabilidades a que me confere a atual Conta/Senha, assino o presente Termo.</strong></label>
+<p class="declaracao"><strong>Estando ciente das responsabilidades a que me confere a atual Conta/Senha, assino o presente Termo.</strong></p>
 </section>
 <div class="chefia">
 <div class="linha"><label for="chefeNome">Nome do Chefe do setor (*):</label><input id="chefeNome" name="chefeNome" required maxlength="160" autocapitalize="characters"></div>

@@ -17,14 +17,14 @@ window.gerarPDF = async function(dados) {
     text('CADASTRO DE USUÁRIO DO E-MAIL CORPORATIVO',W/2,y,{bold:true,align:'center',family:'Verdana, Calibri, sans-serif'});y+=28;
     text('Informe a matrícula do usuário:',M,y);c.strokeStyle='#000';c.strokeRect(M+218,y-3,126,22);text(dados.matricula,M+281,y,{bold:true,color:azul,align:'center'});text('Ex.: PMC12345/6 ou EST9000123',M+355,y,{size:13});y+=27;
     text('OBRIGATÓRIO QUE OS CAMPOS SEJAM DIGITADOS',M,y,{bold:true});y+=22;
-    const rows=[['Nome (*):',dados.nome],['CPF (*):',dados.cpf],['Órgão de Lotação (*):',dados.lotacao.join(' / ')],['Função (*):',dados.funcao],['Telefone para contato (*):',dados.telefone]];
+    const rows=[['Nome (*):',dados.nome],['CPF (*):',dados.cpf],['Órgão de Lotação (*):',dados.lotacao[0]],['Setor (*):',dados.lotacao[1]],['Função (*):',dados.funcao],['Telefone para contato (*):',dados.telefone]];
     function row(label,value){font(15,true);const lines=wrap(value,R-M-220);const h=Math.max(25,lines.length*18+8);c.strokeStyle='#000';c.strokeRect(M,y,R-M,h);line(M+205,y,M+205,y+h);text(label,M+6,y+5);lines.forEach((l,i)=>text(l,M+212,y+5+i*18,{bold:true,color:azul}));y+=h;}
     rows.forEach(r=>row(...r));y+=15;
     text('Responsabilidades:',M,y,{bold:true});y+=20;
     for(const p of document.querySelectorAll('.clausula'))y=paragraph(p.textContent,M,y,R-M)+7;
     text('O Decreto Municipal acima citado encontra-se disponível na íntegra em:',M,y);y+=18;
     text('http://qr.cubatao.sp.gov.br/dgtt/nps',M,y,{color:'#0000ff'});font();line(M,y+15,M+c.measureText('http://qr.cubatao.sp.gov.br/dgtt/nps').width,y+15);y+=23;
-    y=paragraph(document.querySelector('.aceite strong').textContent,M,y,R-M,{bold:true})+11;
+    y=paragraph(document.querySelector('.declaracao strong').textContent,M,y,R-M,{bold:true})+11;
     row('Nome do Chefe do setor (*):',dados.chefeNome);row('Matrícula do Chefe (*):',dados.chefeMatricula);row('CPF do Chefe (*):',dados.chefeCpf);y+=12;
     text('Cubatão, '+dados.data,R,y,{bold:true,color:azul,align:'right'});y+=48;
     line(M,y,M+420,y);line(R-420,y,R,y);y+=5;text('Assinatura do Chefe',M,y);text('Assinatura do Usuário',R-420,y);y+=25;
