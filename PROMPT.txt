@@ -1,0 +1,33 @@
+PROMPT — TERMO DE RESPONSABILIDADE PARA USO DO E-MAIL CORPORATIVO
+
+Atue como desenvolvedor front-end e web designer. Desenvolva um formulário online para a Prefeitura Municipal de Cubatão, destinado aos servidores e estagiários que solicitarão a criação de uma conta de e-mail corporativo.
+
+1. TECNOLOGIA E ENTREGA
+Utilize exclusivamente HTML5, CSS e JavaScript, sem frameworks, sem banco de dados e sem backend nesta etapa. O projeto deve abrir no VS Code e executar em navegador, preferencialmente por um servidor estático como Live Server. Entregue todos os arquivos necessários em Termo_Responsabilidade_Email_PMC.zip, com a pasta interna Termo_Responsabilidade_Email_PMC. O arquivo PDF gerado deve se chamar sempre Termo_Responsabilidade_Email.pdf. Não inclua funcionalidades além das solicitadas.
+
+2. REFERÊNCIAS VISUAIS E TEXTUAIS
+Utilize a aba visível “Formulário” do arquivo “Termo de Responsabilidade - Acesso Email Corporativo.xlsx”, não a aba oculta do sistema PRODATA. Reproduza a estrutura original em A4 paisagem: logotipo, título centralizado, matrícula, tabela de dados, cláusulas, dados da chefia, data, assinaturas e observações. Substitua somente o logotipo pelo arquivo fornecido. Mantenha fundo branco, bordas finas, títulos e cláusulas originais, dados preenchidos em azul e fonte Calibri para os campos e informações (fallback local se indisponível). Preserve o estilo Verdana do título original. Não use dashboard, cartões decorativos, ícones, gradientes ou outros elementos estranhos ao documento. O usuário deve sentir que está preenchendo a própria planilha. Adapte a largura para telas pequenas sem descaracterizar o termo.
+
+3. DADOS E VALIDAÇÕES
+Todos os campos indicados com (*) são obrigatórios.
+- Nome completo do usuário: converter para maiúsculas durante a digitação.
+- Matrícula do usuário: exigir seleção prévia de vínculo (Servidor ou Estagiário). Servidor: prefixo fixo PMC, digitar somente cinco dígitos, barra e um dígito (12345/6), com barra automática. Estagiário: prefixo fixo EST9000, digitar somente três dígitos (123). Limpar os dígitos ao trocar de vínculo; validar o formato e montar a matrícula completa no PDF e nos dados de envio.
+- CPF do usuário: máscara 000.000.000-00 e validação dos dígitos verificadores.
+- Órgão de lotação: Secretaria obrigatória; Departamento, Divisão e Serviço opcionais, selecionados em cascata. Limpar os níveis inferiores ao alterar um nível superior. Exibir no PDF a hierarquia escolhida. Não inventar organograma oficial. Usar catálogo configurável e, se necessário, exemplos marcados como fictícios, com envio desabilitado em demonstração.
+- Função: campo de texto livre obrigatório, digitado pelo usuário e convertido para maiúsculas durante a digitação.
+- Telefone para contato: máscara brasileira de telefone fixo ou celular com DDD.
+- Chefe do setor: nome completo em maiúsculas, matrícula exclusivamente numérica e CPF com máscara e validação.
+- Responsável pela conta: não solicitar nem exibir o campo “Nome/Matrícula Responsável pela conta:” no formulário ou PDF.
+- Não solicitar nem incluir campo de endereço de e-mail corporativo, pois ele será criado posteriormente.
+
+4. RESPONSABILIDADES
+Transcrever literalmente as três cláusulas da planilha, a referência ao Decreto Municipal nº 11.007/2019, arts. 82 a 105, e o link http://qr.cubatao.sp.gov.br/dgtt/nps. Não reescrever as cláusulas. Incluir checkbox obrigatório junto à declaração de ciência existente. Manter as observações originais, adequando apenas a referência à obrigatoriedade dos campos para permitir níveis opcionais de lotação.
+
+5. PDF E ASSINATURAS
+Bloquear a geração enquanto houver dados obrigatórios inválidos ou ausência de aceite. Gerar e baixar diretamente Termo_Responsabilidade_Email.pdf no navegador, em A4 paisagem, com dados efetivamente preenchidos, data atual de Cubatão (America/Sao_Paulo), duas linhas de assinatura em branco (Chefe e Usuário) e sem controles de interface. Não inserir assinatura automática. Garantir legibilidade, quebra de linhas e ausência de cortes. O usuário deverá assinar digitalmente ou imprimir, colher as assinaturas e digitalizar o termo.
+
+6. REENVIO DO PDF ASSINADO
+Depois de gerar o PDF, mostrar campo de seleção de arquivo PDF assinado e botão de envio. Não impor limite de tamanho no front-end. Verificar extensão e cabeçalho PDF, sem alegar que isso comprova a autenticidade das assinaturas. Se os dados forem alterados, invalidar o envio anterior e exigir nova geração. Preparar uma integração por POST multipart/form-data, com endpoint HTTPS configurável, enviando o arquivo assinado e os dados associados. Não armazenar CPF ou documentos em localStorage, serviços de terceiros ou logs. Enquanto a API não existir, informar claramente que nenhum arquivo foi enviado ao servidor. Somente confirmar recebimento após resposta positiva explícita da API. A validação de conteúdo e assinaturas, autenticação, autorização e armazenamento seguro serão responsabilidade do servidor municipal na fase de integração.
+
+7. TESTES E ENTREGA
+Verificar ambos os formatos de matrícula, CPF válido/inválido, maiúsculas, cascata de lotação, telefone, aceite obrigatório, PDF com o nome exato, arquivo inválido, alteração de dados depois da geração, e status de envio sem API. Fornecer instruções breves de execução e indicar as configurações pendentes para implantação. Não incluir registros reais ou dados presentes em abas auxiliares da planilha.
