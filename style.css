@@ -4,3 +4,17 @@
 @media print{@page{size:A4 landscape;margin:8mm}body{background:#fff}main{margin:0;max-width:none;padding:0}.folha{padding:0;box-shadow:none}.acoes,.envio{display:none!important}}
 
 .matricula select{width:auto;border:1px solid var(--borda)}.matricula-composta{display:flex;align-items:stretch;border:1px solid var(--borda);width:190px;max-width:100%}.matricula-composta #prefixo{padding:4px 6px;color:var(--azul);font-weight:bold;border-right:1px solid var(--borda);background:#f4f6f9}.matricula-composta input{flex:1;width:0}.matricula-composta input:disabled{background:#f4f4f4;font-size:13px}#funcao{text-transform:uppercase}
+/* Ajustes de acessibilidade e reflow, sem alterar o modelo fixo do PDF. */
+:root{--foco:#244879;--erro:#a11b1b;--espaco:.5rem}
+header img{aspect-ratio:738/195}
+input:not([type=file]),select,button{min-height:2.75rem}
+input::placeholder{color:#536c87}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--foco);outline-offset:2px;position:relative;z-index:1}
+input[aria-invalid=true],select[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--erro)}
+button{max-width:100%;white-space:normal;overflow-wrap:anywhere}button:not(:disabled):hover{background:#244879}
+.matricula-composta{width:16rem;max-width:100%;min-width:0}.matricula select{max-width:100%}
+.matricula-composta #prefixo{display:flex;align-items:center}
+.linha>label{overflow-wrap:anywhere}.dados,.chefia,.envio{min-width:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:480px){.linha{grid-template-columns:minmax(0,1fr)}.linha>label{border-right:0;border-bottom:1px solid #ddd;padding-bottom:3px}.matricula{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem}.matricula select,.matricula-composta{width:100%}.matricula small{font-size:.875rem}.assinaturas{gap:5%}.assinaturas div{width:47.5%;overflow-wrap:anywhere}.acoes button,.envio button{width:100%}.envio input{width:100%}}
+.selecao-unidade{min-width:0}.unidade-selecionada{margin:0;padding:0 .45rem .45rem;color:var(--azul);font-size:.875rem;line-height:1.35;overflow-wrap:anywhere}

@@ -16,7 +16,7 @@
 - `PROMPT.txt`: especificação completa do projeto.
 
 ## Preenchimento
-Selecione Servidor ou Estagiário antes de informar a matrícula. O prefixo PMC ou EST9000 é fixo e o usuário digita somente 12345/6 ou 123, respectivamente. O órgão de lotação e o setor são obrigatórios; o setor é filtrado pelo órgão selecionado. A declaração de ciência permanece como texto, sem checkbox. A função é um campo livre obrigatório em maiúsculas. O PDF contém a matrícula completa e não repete a identificação do responsável pela conta no final.
+Selecione Servidor ou Estagiário antes de informar a matrícula. O prefixo PMC ou EST9000 é fixo e o usuário digita somente 12345/6 ou 123, respectivamente. Ao digitar seis dígitos na matrícula do servidor ou do chefe, a barra é inserida automaticamente após o quinto (123456 → 12345/6). A matrícula de estagiário mantém três dígitos após EST9000. O órgão de lotação e o setor são obrigatórios; o setor é filtrado pelo órgão selecionado. A declaração de ciência permanece como texto, sem checkbox. A função é um campo livre obrigatório em maiúsculas. O PDF contém a matrícula completa e não repete a identificação do responsável pela conta no final.
 
 ## Antes da implantação
 O catálogo foi importado de “Organograma do projeto.pdf”: 25 órgãos e 593 setores. Códigos e descrições foram preservados, inclusive repetições. Mantenha `demonstracao: true` até a configuração e validação de todos os dados oficiais e do backend. A aplicação não faz armazenamento persistente local. O PDF é produzido como imagem de alta resolução em um documento A4 paisagem, sem texto selecionável. Calibri é utilizada se instalada; caso contrário, usa Carlito ou Arial. Nenhuma fonte é distribuída.
@@ -32,3 +32,18 @@ O front-end não verifica a presença nem a autenticidade das assinaturas: verif
 
 ## Referência
 Aba visível “Formulário” do XLSX fornecido. Foram preservadas as três cláusulas e a referência ao decreto conforme o documento, sem revisão jurídica. A observação final foi ajustada para indicar os campos obrigatórios. O desenho foi adaptado para a web e a inclusão dos campos da chefia.
+
+## Revisão de auditoria — 04/12/2026
+- Base: commit `b092dd50b0d64bfc1ae8c3d5de8b42d68c93af0a`; os oito hashes do ZIP original conferem com o GitHub. A revisão foi incorporada à versão de entrega.
+- Validação explícita de formatos, colagem de matrícula completa e preservação de zeros; valores excessivos são rejeitados, não truncados. Os limites de 160 caracteres e 30 dígitos já existiam.
+- Formulário com proteção contra submissão nativa (CSP e método POST), aviso de indisponibilidade, estados de foco, feedback de validação e textos integrais das opções quando o select não comporta o nome.
+- PDF com escala mínima de 85% do layout base; se não couber, emissão interrompida com orientação. Não há limite de tamanho para o arquivo PDF assinado no front-end.
+- Para segurança de produção: configurar cabeçalhos HTTP de CSP, frame-ancestors, HSTS e cache conforme infraestrutura municipal; restringir connect-src ao endpoint autorizado; validar e proteger o recebimento no servidor. O formulário não comprova assinatura nem correspondência do PDF enviado com o gerado.
+- Testes com Chromium em página em memória, dados de teste, Poppler e comparação com a referência. WCAG integral, dispositivos reais, API e impressão física ainda não validados. Sem dependências novas.
+
+## Entrega à equipe de hospedagem — 08/12/2026
+- Distribuição: `Termo_Responsabilidade_Email_PMC.zip`. Extraia a pasta e publique `index.html`, `style.css`, `app.js`, `pdf.js`, `config.js` e `assets/logo.webp`, preservando os caminhos relativos. `README.md` e `PROMPT.txt` são documentação interna e não precisam ficar acessíveis no site.
+- Não há build, Node.js, banco de dados ou dependências para executar o front-end. Use servidor web estático com HTTPS, arquivos UTF-8 e `index.html` como entrada. Teste em ambiente de homologação, somente com dados fictícios.
+- Não publique termos preenchidos, planilhas de referência, dados pessoais ou credenciais no repositório ou na raiz pública. O GitHub atual é público; mantenha arquivos sensíveis fora dele.
+- O pacote é front-end, não um sistema de armazenamento pronto. Mantenha `demonstracao: true` e `endpoint: ''` enquanto não existir API homologada. Após a integração, restrinja a CSP (`connect-src`) à origem autorizada, configure cabeçalhos HTTP e valide o fluxo completo, inclusive assinaturas, autorização, armazenamento e retorno de recebimento. Não use GitHub Pages como armazenamento de termos.
+- Alteração de 08/12/2026: máscara automática da matrícula do chefe com seis dígitos, também refletida no PDF e nos dados de envio. Os demais formatos e o organograma permanecem inalterados.

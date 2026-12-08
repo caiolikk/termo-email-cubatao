@@ -31,7 +31,7 @@ window.gerarPDF = async function(dados) {
     const start=y;y=paragraph('Observações:',M+7,y+5,R-M-14,{size:13,italic:true});y=paragraph('Todos os campos obrigatórios devem ser preenchidos corretamente e não serão aceitos termos sem assinatura dos responsáveis.',M+7,y,R-M-14,{size:13,italic:true})+5;c.strokeStyle='#000';c.strokeRect(M,start,R-M,y-start);
   }
   // Mede a altura antes da renderização final; conteúdo longo é ajustado à área imprimível.
-  render();const scale=Math.min(1,(H-20)/y);c.setTransform(3,0,0,3,0,0);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.translate((W-W*scale)/2,0);c.scale(scale,scale);render();
+  render();const scale=Math.min(1,(H-20)/y);if(scale<0.85){const error=new Error("Modelo não comporta os dados");error.code="PDF_LAYOUT";throw error;}c.setTransform(3,0,0,3,0,0);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.translate((W-W*scale)/2,0);c.scale(scale,scale);render();
   const image=new Uint8Array(await (await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Falha na imagem do PDF.')),'image/jpeg',0.96))).arrayBuffer());
   const enc=new TextEncoder(), chunks=[], offsets=[0];let pos=0;
   function add(x){const b=typeof x==='string'?enc.encode(x):x;chunks.push(b);pos+=b.length;}
