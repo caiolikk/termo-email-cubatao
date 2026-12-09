@@ -1,23 +1,18 @@
-# termo-email-cubatao — versão HTML com envio por e-mail
+# termo-email-cubatao — HTML com envio por e-mail
 
-Branch independente `html-email`. A branch `main` mantém o fluxo de integração com servidor.
+Branch `html-email`. Abra `index.html` no navegador ou hospede o arquivo em servidor estático HTTPS. CSS, JavaScript, logotipo e organograma estão incorporados. Sem API, dependências, build ou upload.
 
-## Uso
-Baixe e abra `index.html` no navegador ou hospede somente esse arquivo em um servidor estático HTTPS. O CSS, o JavaScript, o organograma e o logotipo estão incorporados. Não há instalação, dependências, API, upload, banco de dados ou build.
+## Modalidades
+- **Termo Individual:** vínculo, matrícula, nome, CPF, órgão, setor, função, e-mail corporativo individual e telefone. Somente o usuário assina. Nenhum dado de chefia é exigido ou incluído neste PDF.
+- **Termo Setorial:** órgão, setor, e-mail corporativo do setor, telefone do setor e nome, matrícula e CPF do chefe do setor, que assina como responsável. A matrícula do chefe mantém a máscara anterior.
+- Validação de formato do e-mail; existência da conta e titularidade dependem da verificação institucional. Ao mudar o tipo, e-mail e telefone são limpos para evitar associação indevida.
+- Servidor: cinco dígitos, sem prefixo. Estagiário: EST9000 + três dígitos. Aprendiz: CAMP + quatro dígitos. Preservação de zeros à esquerda.
+- Organograma: 25 órgãos e 593 setores. Nome e função em maiúsculas, CPF validado, seleção dependente, sem checkbox de ciência.
 
-1. Preencha os dados e baixe `Termo_Responsabilidade_Email.pdf`.
-2. Assine o termo digitalmente ou imprima, assine e digitalize em PDF. Somente o usuário assina.
-3. Envie o PDF assinado como anexo de uma mensagem para **informatica@cubatao.sp.gov.br**.
-4. Use exatamente o assunto **Termo de Responsabilidade E-mail Coporativo**, conforme especificação.
-5. Os botões Copiar e-mail e Copiar assunto ficam no final da página. Se a cópia automática for bloqueada, o campo é selecionado para cópia manual.
+## Emissão e envio
+Baixe `Termo_Responsabilidade_Email.pdf`, em uma página A4 vertical, assine digitalmente ou imprima, assine e digitalize em PDF. Envie manualmente para **informatica@cubatao.sp.gov.br**, assunto **Termo de Responsabilidade E-mail Coporativo**. Os botões de copiar permanecem ao final da página. A aplicação não envia mensagens nem verifica assinatura ou entrega.
 
-## Regras preservadas
-- Servidor: 5 dígitos, sem prefixo; estagiário: EST9000 + 3 dígitos; aprendiz: CAMP + 4 dígitos.
-- Dados da chefia obrigatórios, sem assinatura da chefia; máscara da matrícula da chefia mantida.
-- 25 órgãos, 593 setores; seleção dependente; CPF, telefone, nome e função validados.
-- Declaração de ciência sem checkbox; PDF A4 paisagem com data e assinatura única. A geração local usa o mesmo gerador rasterizado da branch main, com fonte Calibri quando disponível.
+A geração utiliza o modelo rasterizado com fonte Calibri quando disponível. Se os dados não couberem com legibilidade adequada, a emissão é interrompida, sem truncar os campos. O conteúdo das cláusulas e declaração de ciência foi preservado.
 
 ## Segurança e homologação
-Nenhum dado é transmitido pelo formulário. O envio por e-mail é manual, em cliente de e-mail separado; o sistema não verifica a assinatura, não anexa o PDF automaticamente nem confirma entrega. A política CSP bloqueia conexões de rede e autoriza somente os scripts e estilos incorporados por hash. Se editar os scripts ou CSS, recalcule seus hashes CSP. Não publique termos preenchidos no GitHub. Antes de disponibilizar aos servidores, o TI deve homologar o documento, o endereço de recebimento, a proteção dos dados na caixa de e-mail, os controles de acesso, retenção e tratamento seguro dos anexos.
-
-Testes laboratoriais: Chromium com HTML carregado em memória, três vínculos e downloads, 25 órgãos e 593 setores, 8 larguras de viewport (320–2560px), ausência de requisições HTTP automáticas, eventos de cópia dos dois textos e seleção manual simulando falha de cópia. A navegação por file:// foi bloqueada pelo ambiente de testes; a abertura local e a área de transferência em dispositivos reais ainda devem ser homologadas.
+Nenhum dado é transmitido pelo formulário. CSP por hashes de scripts e CSS; recalcule-os ao modificar conteúdo incorporado. Não versione documentos preenchidos. A homologação institucional dos dois termos, o controle de acesso à caixa de e-mail e a proteção dos anexos cabem ao TI. Testes de laboratório com Chromium em memória: quatro downloads (três vínculos individuais e setorial), A4 vertical de uma página, dados extensos, validação de e-mail inválido, campos inativos desabilitados, troca de tipo, oito larguras de 320 a 2560 px e catálogo integral. A navegação file:// foi bloqueada pelo ambiente de teste.
