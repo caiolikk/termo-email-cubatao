@@ -5,6 +5,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Termo de Responsabilidade | Prefeitura de Cubatão</title>
+<meta name="application-name" content="termo-email-cubatao">
 <link rel="stylesheet" href="style.css"><script defer src="config.js"></script><script defer src="pdf.js"></script><script defer src="app.js"></script>
 </head>
 <body>
@@ -13,7 +14,7 @@
 <form id="termo" method="post" autocomplete="off">
 <article class="folha" aria-label="Termo de Responsabilidade">
 <header><img id="logo" src="assets/logo.webp" alt="Cidade de Cubatão" width="738" height="195"><h1>TERMO DE RESPONSABILIDADE<br>CADASTRO DE USUÁRIO DO E-MAIL CORPORATIVO</h1></header>
-<div class="matricula"><label for="vinculo">Vínculo (*):</label><select id="vinculo" name="vinculo" required><option value="">Selecione</option><option value="servidor">Servidor</option><option value="estagiario">Estagiário</option></select><label for="matricula">Matrícula (*):</label><div class="matricula-composta"><span id="prefixo" aria-hidden="true" hidden></span><input id="matricula" name="matricula" required disabled inputmode="numeric" aria-describedby="exemplo-matricula" placeholder="Selecione o vínculo"></div><small id="exemplo-matricula" aria-live="polite">Selecione o vínculo para informar a matrícula.</small></div>
+<div class="matricula"><label for="vinculo">Vínculo (*):</label><select id="vinculo" name="vinculo" required><option value="">Selecione</option><option value="servidor">Servidor</option><option value="estagiario">Estagiário</option><option value="aprendiz">Aprendiz</option></select><label for="matricula">Matrícula (*):</label><div class="matricula-composta"><span id="prefixo" aria-hidden="true" hidden></span><input id="matricula" name="matricula" required disabled inputmode="numeric" aria-describedby="exemplo-matricula" placeholder="Selecione o vínculo"></div><small id="exemplo-matricula" aria-live="polite">Selecione o vínculo para informar a matrícula.</small></div>
 <p class="aviso">OBRIGATÓRIO QUE OS CAMPOS SEJAM DIGITADOS</p>
 <div class="dados">
 <div class="linha"><label for="nome">Nome completo (*):</label><input id="nome" name="nome" required autocapitalize="characters"></div>
@@ -37,11 +38,11 @@
 <div class="linha"><label for="chefeCpf">CPF do Chefe (*):</label><input id="chefeCpf" name="chefeCpf" required inputmode="numeric" placeholder="000.000.000-00"></div>
 </div>
 <div class="data-termo"><span class="data">Cubatão, <time id="data"></time></span></div>
-<div class="assinaturas"><div>Assinatura do Chefe</div><div>Assinatura do Usuário</div></div>
-<p class="observacoes">Observações:<br>Todos os campos obrigatórios devem ser preenchidos corretamente e não serão aceitos termos sem assinatura dos responsáveis.</p>
+<div class="assinaturas"><div>Assinatura do Usuário</div></div>
+<p class="observacoes">Observações:<br>Todos os campos obrigatórios devem ser preenchidos corretamente e não serão aceitos termos sem assinatura do usuário.</p>
 </article>
 <div class="acoes"><p id="configAviso" class="nota" hidden></p><button id="gerar" type="submit" disabled>Baixar Termo de Responsabilidade (PDF)</button><p id="geracaoStatus" role="status" aria-live="polite"></p></div>
 </form>
-<section class="envio" id="envio" hidden aria-labelledby="titulo-envio"><h2 id="titulo-envio">Envio do Termo assinado</h2><p>Assine o PDF digitalmente ou imprima, colha as duas assinaturas e digitalize em PDF. Depois, selecione o termo assinado para envio.</p><form id="formEnvio" method="post"><label for="arquivo">Termo PDF assinado (*)</label><input id="arquivo" type="file" accept="application/pdf,.pdf" required><button type="submit" id="enviar">Enviar Termo assinado</button><p id="envioStatus" role="status" aria-live="polite"></p></form></section>
+<section class="envio" id="envio" hidden aria-labelledby="titulo-envio"><h2 id="titulo-envio">Envio do Termo assinado</h2><p>Assine o PDF digitalmente ou imprima, assine e digitalize em PDF. Depois, selecione o termo assinado para envio.</p><form id="formEnvio" method="post"><label for="arquivo">Termo PDF assinado (*)</label><input id="arquivo" type="file" accept="application/pdf,.pdf" required><button type="submit" id="enviar">Enviar Termo assinado</button><p id="envioStatus" role="status" aria-live="polite"></p></form></section>
 </main>
 </body></html>

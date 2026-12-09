@@ -15,7 +15,7 @@ window.gerarPDF = async function(dados) {
     y=18;const logoW=280,logoH=logoW*logo.naturalHeight/logo.naturalWidth;c.drawImage(logo,(W-logoW)/2,y,logoW,logoH);y+=logoH+8;
     text('TERMO DE RESPONSABILIDADE',W/2,y,{bold:true,align:'center',family:'Verdana, Calibri, sans-serif'});y+=19;
     text('CADASTRO DE USUÁRIO DO E-MAIL CORPORATIVO',W/2,y,{bold:true,align:'center',family:'Verdana, Calibri, sans-serif'});y+=28;
-    text('Informe a matrícula do usuário:',M,y);c.strokeStyle='#000';c.strokeRect(M+218,y-3,126,22);text(dados.matricula,M+281,y,{bold:true,color:azul,align:'center'});text('Ex.: PMC12345/6 ou EST9000123',M+355,y,{size:13});y+=27;
+    text('Informe a matrícula do usuário:',M,y);c.strokeStyle='#000';c.strokeRect(M+218,y-3,126,22);text(dados.matricula,M+281,y,{bold:true,color:azul,align:'center'});text('Ex.: 12345, EST9000123 ou CAMP1234',M+355,y,{size:13});y+=27;
     text('OBRIGATÓRIO QUE OS CAMPOS SEJAM DIGITADOS',M,y,{bold:true});y+=22;
     const rows=[['Nome (*):',dados.nome],['CPF (*):',dados.cpf],['Órgão de Lotação (*):',dados.lotacao[0]],['Setor (*):',dados.lotacao[1]],['Função (*):',dados.funcao],['Telefone para contato (*):',dados.telefone]];
     function row(label,value){font(15,true);const lines=wrap(value,R-M-220);const h=Math.max(25,lines.length*18+8);c.strokeStyle='#000';c.strokeRect(M,y,R-M,h);line(M+205,y,M+205,y+h);text(label,M+6,y+5);lines.forEach((l,i)=>text(l,M+212,y+5+i*18,{bold:true,color:azul}));y+=h;}
@@ -27,8 +27,8 @@ window.gerarPDF = async function(dados) {
     y=paragraph(document.querySelector('.declaracao strong').textContent,M,y,R-M,{bold:true})+11;
     row('Nome do Chefe do setor (*):',dados.chefeNome);row('Matrícula do Chefe (*):',dados.chefeMatricula);row('CPF do Chefe (*):',dados.chefeCpf);y+=12;
     text('Cubatão, '+dados.data,R,y,{bold:true,color:azul,align:'right'});y+=48;
-    line(M,y,M+420,y);line(R-420,y,R,y);y+=5;text('Assinatura do Chefe',M,y);text('Assinatura do Usuário',R-420,y);y+=25;
-    const start=y;y=paragraph('Observações:',M+7,y+5,R-M-14,{size:13,italic:true});y=paragraph('Todos os campos obrigatórios devem ser preenchidos corretamente e não serão aceitos termos sem assinatura dos responsáveis.',M+7,y,R-M-14,{size:13,italic:true})+5;c.strokeStyle='#000';c.strokeRect(M,start,R-M,y-start);
+    line((W-420)/2,y,(W+420)/2,y);y+=5;text('Assinatura do Usuário',W/2,y,{align:'center'});y+=25;
+    const start=y;y=paragraph('Observações:',M+7,y+5,R-M-14,{size:13,italic:true});y=paragraph('Todos os campos obrigatórios devem ser preenchidos corretamente e não serão aceitos termos sem assinatura do usuário.',M+7,y,R-M-14,{size:13,italic:true})+5;c.strokeStyle='#000';c.strokeRect(M,start,R-M,y-start);
   }
   // Mede a altura antes da renderização final; conteúdo longo é ajustado à área imprimível.
   render();const scale=Math.min(1,(H-20)/y);if(scale<0.85){const error=new Error("Modelo não comporta os dados");error.code="PDF_LAYOUT";throw error;}c.setTransform(3,0,0,3,0,0);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.translate((W-W*scale)/2,0);c.scale(scale,scale);render();

@@ -7,8 +7,9 @@
   const digits = value => value.replace(/\D/g, '');
   const normalize = value => value.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleUpperCase('pt-BR');
   const formats = {
-    servidor: {prefix: 'PMC', count: 6, pattern: /^\d{5}\/\d$/, example: '12345/6'},
-    estagiario: {prefix: 'EST9000', count: 3, pattern: /^\d{3}$/, example: '123'}
+    servidor: {prefix: '', count: 5, pattern: /^\d{5}$/, example: '12345'},
+    estagiario: {prefix: 'EST9000', count: 3, pattern: /^\d{3}$/, example: '123'},
+    aprendiz: {prefix: 'CAMP', count: 4, pattern: /^\d{4}$/, example: '1234'}
   };
   let snapshot = null, busy = false, sending = false;
   const status = (id, message) => { $(id).textContent = message; };
@@ -92,13 +93,10 @@
     const f=formats[$('vinculo').value];
     if(!f)return value;
     let raw=value.trim();
-    if(raw.toUpperCase().startsWith(f.prefix))raw=raw.slice(f.prefix.length);
+    if(f.prefix&&raw.toUpperCase().startsWith(f.prefix))raw=raw.slice(f.prefix.length);
     // Leave malformed or overlong values visible; validation must reject them, not truncate.
-    if(!/^[\d/]*$/.test(raw))return value;
-    if(f.prefix==='EST9000'&&raw.includes('/'))return value;
-    const n=digits(raw);
-    if(n.length>f.count)return value;
-    return f.prefix==='PMC' ? n.slice(0,5)+(n.length>5?'/'+n.slice(5):'') : n;
+    if(!/^\d*$/.test(raw)||raw.length>f.count)return value;
+    return raw;
   }
   function formatChefeMatricula(value) {
     if (!/^\d*(?:\/\d*)?$/.test(value)) return value;
@@ -112,9 +110,9 @@
     const f=formats[$('vinculo').value],input=$('matricula');
     input.value=''; input.setCustomValidity(''); input.removeAttribute('aria-invalid');
     input.disabled=!f;
-    $('prefixo').hidden=!f; $('prefixo').textContent=f?.prefix||'';
+    $('prefixo').hidden=!f?.prefix; $('prefixo').textContent=f?.prefix||'';
     input.placeholder=f?.example||'Selecione o vínculo';
-    status('exemplo-matricula',f?`Prefixo fixo ${f.prefix}. Digite ${f.example} (${f.count} dígitos).`:'Selecione o vínculo para informar a matrícula.');
+    status('exemplo-matricula',f?(f.prefix?`Prefixo fixo ${f.prefix}. Digite ${f.example} (${f.count} dígitos).`:`Digite ${f.example} (exatamente ${f.count} dígitos, sem prefixo).`):'Selecione o vínculo para informar a matrícula.');
   }
   function invalidate() {
     if(!snapshot)return;
@@ -129,8 +127,8 @@
     fields.forEach(e=>{e.setCustomValidity('');e.removeAttribute('aria-invalid');});
     if(!form.reportValidity())return false;
     const f=formats[$('vinculo').value];
-    if(!f)return invalid('vinculo','Selecione Servidor ou Estagiário.');
-    if(!f.pattern.test($('matricula').value))return invalid('matricula',`Informe a matrícula no formato ${f.example}, sem repetir o prefixo ${f.prefix}.`);
+    if(!f)return invalid('vinculo','Selecione Servidor, Estagiário ou Aprendiz.');
+    if(!f.pattern.test($('matricula').value))return invalid('matricula',(f.prefix?`Informe a matrícula no formato ${f.example}, sem repetir o prefixo ${f.prefix}.`:`Informe exatamente ${f.count} dígitos, sem prefixo, barra ou dígito adicional.`));
     for(const id of ['nome','funcao','chefeNome']) {
       const value=normalize($(id).value);
       if(!value || !/\p{L}/u.test(value))return invalid(id,'Informe um texto com pelo menos uma letra.');

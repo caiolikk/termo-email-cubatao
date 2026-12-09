@@ -1,49 +1,31 @@
-# Termo de Responsabilidade — Prefeitura de Cubatão
+# termo-email-cubatao
 
-## Executar no VS Code
-1. Extraia `Termo_Responsabilidade_Email_PMC.zip`.
-2. Abra a pasta `Termo_Responsabilidade_Email_PMC` no VS Code.
-3. Com a extensão Live Server instalada, clique com o botão direito em `index.html` e escolha **Open with Live Server**. Também é possível usar qualquer servidor estático. Não é necessário instalar pacotes JavaScript.
-4. Preencha com dados fictícios, clique para baixar `Termo_Responsabilidade_Email.pdf`. Selecione um PDF na etapa de envio.
+Termo de Responsabilidade de E-mail Corporativo — Prefeitura Municipal de Cubatão.
 
-## Arquivos
-- `index.html`: formulário baseado na aba visível da planilha.
-- `style.css`: layout, cores, tipografia e adaptação para telas pequenas.
-- `config.js`: organograma e endpoint.
-- `app.js`: validações, máscaras, cascata e envio.
-- `pdf.js`: geração local do PDF A4 paisagem de alta resolução.
-- `assets/logo.webp`: logotipo fornecido.
-- `PROMPT.txt`: especificação completa do projeto.
+## Execução e hospedagem
+Extraia `termo-email-cubatao.zip`. Abra a pasta `termo-email-cubatao` no VS Code e execute `index.html` com Live Server ou outro servidor web estático. Não há build, Node.js, banco de dados, bibliotecas externas ou dependências de execução.
 
-## Preenchimento
-Selecione Servidor ou Estagiário antes de informar a matrícula. O prefixo PMC ou EST9000 é fixo e o usuário digita somente 12345/6 ou 123, respectivamente. Ao digitar seis dígitos na matrícula do servidor ou do chefe, a barra é inserida automaticamente após o quinto (123456 → 12345/6). A matrícula de estagiário mantém três dígitos após EST9000. O órgão de lotação e o setor são obrigatórios; o setor é filtrado pelo órgão selecionado. A declaração de ciência permanece como texto, sem checkbox. A função é um campo livre obrigatório em maiúsculas. O PDF contém a matrícula completa e não repete a identificação do responsável pela conta no final.
+Para homologação, publique `index.html`, `style.css`, `app.js`, `pdf.js`, `config.js` e `assets/logo.webp` em servidor HTTPS, preservando os caminhos relativos e a codificação UTF-8. `README.md` e `PROMPT.txt` são documentação; mantenha-os fora da raiz pública. Utilize somente dados fictícios até a integração e a homologação.
 
-## Antes da implantação
-O catálogo foi importado de “Organograma do projeto.pdf”: 25 órgãos e 593 setores. Códigos e descrições foram preservados, inclusive repetições. Mantenha `demonstracao: true` até a configuração e validação de todos os dados oficiais e do backend. A aplicação não faz armazenamento persistente local. O PDF é produzido como imagem de alta resolução em um documento A4 paisagem, sem texto selecionável. Calibri é utilizada se instalada; caso contrário, usa Carlito ou Arial. Nenhuma fonte é distribuída.
+## Regras de negócio
+- Servidor: exatamente 5 dígitos, sem prefixo (12345). Estagiário: EST9000 + 3 dígitos (EST9000123). Aprendiz: CAMP + 4 dígitos (CAMP1234). Preserve zeros à esquerda; não aceite barras nem dígitos excedentes na matrícula do usuário. Trocar vínculo limpa a matrícula.
+- A matrícula da chefia continua com a regra anterior: seis dígitos recebem barra após o quinto. Os dados da chefia continuam obrigatórios; somente o usuário assina.
+- Nome e função em maiúsculas; CPF validado; telefone com DDD. Órgão e setor obrigatórios e dependentes (25 órgãos, 593 setores, conforme organograma fornecido). Declaração de ciência sem checkbox.
+- O PDF é gerado localmente em A4 paisagem como imagem de alta resolução, com nome `Termo_Responsabilidade_Email.pdf`. Calibri é utilizada se instalada; há fontes alternativas. Não há texto selecionável. A geração é interrompida se os dados não couberem com escala mínima de 85% do modelo. A assinatura é externa (digital ou física digitalizada).
 
-## Contrato proposto para integração
-Em `config.js`, configure `endpoint` com URL HTTPS municipal (idealmente mesma origem) e altere `demonstracao` para `false` somente quando o serviço estiver pronto. O navegador enviará `POST multipart/form-data` com:
-- `termo`: arquivo PDF assinado;
-- `dados`: JSON contendo os dados do formulário, a lotação (array com órgão e setor) e data.
+## Integração com o servidor municipal
+Mantenha `demonstracao: true` e `endpoint: ''` em `config.js` até homologar o backend. A API deve receber `POST multipart/form-data` via HTTPS, preferencialmente na mesma origem:
+- `termo`: arquivo PDF assinado, nome `Termo_Responsabilidade_Email.pdf`;
+- `dados`: JSON com `nome`, `matricula` (string), `cpf`, `funcao`, `telefone`, `chefeNome`, `chefeMatricula`, `chefeCpf`, `vinculo` (`servidor`, `estagiario` ou `aprendiz`), `lotacao` (array com órgão e setor) e `data` (DD/MM/AAAA).
 
-A API deve retornar HTTP 2xx com JSON `{"recebido":true}` apenas após validar e armazenar o documento. Em falha, retornar código de erro. Para outra origem, configurar CORS e autenticação adequadamente. Nenhum arquivo será enviado no modo demonstração.
+Após validação e armazenamento bem-sucedidos, retornar HTTP 2xx com JSON `{"recebido":true}`. Para falhas, retornar status HTTP apropriado. O front-end usa credenciais de mesma origem, rejeita redirecionamentos e não confirma envio sem esse retorno. Para integração entre origens, avaliar CORS e autenticação; a mesma origem é recomendada.
 
-O front-end não verifica a presença nem a autenticidade das assinaturas: verifica somente extensão e prefixo PDF. O servidor precisa validar o documento e os dados, autorizar o acesso, conferir as assinaturas conforme o procedimento municipal, armazenar de forma segura e definir políticas de retenção e tratamento de dados pessoais. O front-end não impõe limite de tamanho do PDF; eventuais limites operacionais do servidor devem ser definidos na integração.
+O front-end verifica somente extensão e cabeçalho do PDF, não a assinatura, seu conteúdo ou correspondência com os dados. O TI deve implementar autenticação/autorização conforme política institucional, validação de todos os dados e do PDF, verificação da assinatura do usuário, proteção contra uploads maliciosos, armazenamento restrito fora da raiz pública, controle de acesso, retenção, auditoria sem exposição de dados pessoais e backups. Não há limite de tamanho imposto pelo front-end; limites operacionais seguros devem ser definidos pelo servidor. Não inserir credenciais no código, não versionar documentos preenchidos e não usar GitHub como armazenamento.
 
-## Referência
-Aba visível “Formulário” do XLSX fornecido. Foram preservadas as três cláusulas e a referência ao decreto conforme o documento, sem revisão jurídica. A observação final foi ajustada para indicar os campos obrigatórios. O desenho foi adaptado para a web e a inclusão dos campos da chefia.
+## Homologação e publicação
+1. Configurar HTTPS e cabeçalhos HTTP de segurança (CSP, frame-ancestors, HSTS e cache conforme infraestrutura). Restringir connect-src à API autorizada em index.html e na política do servidor.
+2. Validar o formulário, as três matrículas, o PDF, assinatura, upload e erros da API, incluindo acesso não autorizado. Confirmar a integridade do organograma e a fidelidade documental com a unidade responsável.
+3. Somente após validação técnica e institucional, definir endpoint, desativar demonstração e liberar o link oficial aos usuários. Manter o código-fonte e histórico de versões em repositório controlado pelo TI.
 
-## Revisão de auditoria — 04/12/2026
-- Base: commit `b092dd50b0d64bfc1ae8c3d5de8b42d68c93af0a`; os oito hashes do ZIP original conferem com o GitHub. A revisão foi incorporada à versão de entrega.
-- Validação explícita de formatos, colagem de matrícula completa e preservação de zeros; valores excessivos são rejeitados, não truncados. Os limites de 160 caracteres e 30 dígitos já existiam.
-- Formulário com proteção contra submissão nativa (CSP e método POST), aviso de indisponibilidade, estados de foco, feedback de validação e textos integrais das opções quando o select não comporta o nome.
-- PDF com escala mínima de 85% do layout base; se não couber, emissão interrompida com orientação. Não há limite de tamanho para o arquivo PDF assinado no front-end.
-- Para segurança de produção: configurar cabeçalhos HTTP de CSP, frame-ancestors, HSTS e cache conforme infraestrutura municipal; restringir connect-src ao endpoint autorizado; validar e proteger o recebimento no servidor. O formulário não comprova assinatura nem correspondência do PDF enviado com o gerado.
-- Testes com Chromium em página em memória, dados de teste, Poppler e comparação com a referência. WCAG integral, dispositivos reais, API e impressão física ainda não validados. Sem dependências novas.
-
-## Entrega à equipe de hospedagem — 08/12/2026
-- Distribuição: `Termo_Responsabilidade_Email_PMC.zip`. Extraia a pasta e publique `index.html`, `style.css`, `app.js`, `pdf.js`, `config.js` e `assets/logo.webp`, preservando os caminhos relativos. `README.md` e `PROMPT.txt` são documentação interna e não precisam ficar acessíveis no site.
-- Não há build, Node.js, banco de dados ou dependências para executar o front-end. Use servidor web estático com HTTPS, arquivos UTF-8 e `index.html` como entrada. Teste em ambiente de homologação, somente com dados fictícios.
-- Não publique termos preenchidos, planilhas de referência, dados pessoais ou credenciais no repositório ou na raiz pública. O GitHub atual é público; mantenha arquivos sensíveis fora dele.
-- O pacote é front-end, não um sistema de armazenamento pronto. Mantenha `demonstracao: true` e `endpoint: ''` enquanto não existir API homologada. Após a integração, restrinja a CSP (`connect-src`) à origem autorizada, configure cabeçalhos HTTP e valide o fluxo completo, inclusive assinaturas, autorização, armazenamento e retorno de recebimento. Não use GitHub Pages como armazenamento de termos.
-- Alteração de 08/12/2026: máscara automática da matrícula do chefe com seis dígitos, também refletida no PDF e nos dados de envio. Os demais formatos e o organograma permanecem inalterados.
+## Limitações
+Aplicação front-end sem backend implementado. O envio real, a verificação de assinatura, a proteção no servidor e a homologação são pendentes. Auditorias anteriores foram laboratoriais em Chromium; não equivalem a certificação de WCAG, LGPD ou validade jurídica. As três cláusulas do termo original e a declaração de ciência foram preservadas. A versão não deve receber dados reais enquanto estiver em demonstração.
