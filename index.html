@@ -3,17 +3,42 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZXP81v+yUXERup8vOvl5pT4BquDPMZ7zDr0Z1HBaNCc=' 'sha256-NiVOSj5L4w7r+9sGMTRiVC7hbgAzZMVr282dcCuYAaI=' 'sha256-62ACOwETW5v0p07SDhae1lhjXC5LxJdycj4IJGc0Aic='; style-src 'sha256-SJDGoQaNfG0WrmyssJZbyjTv71Ip52B2zmI+2btv3Tw='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Termo de Responsabilidade | Prefeitura de Cubatão</title>
 <meta name="application-name" content="termo-email-cubatao">
-<link rel="stylesheet" href="style.css"><script defer src="config.js"></script><script defer src="pdf.js"></script><script defer src="app.js"></script>
+<style>:root{font-family:Calibri,Carlito,Arial,sans-serif;color:#000;background:#eee;font-size:16px;--azul:#315c94;--borda:#000}
+*{box-sizing:border-box}body{margin:0}main{max-width:1120px;margin:20px auto;padding:0 12px}.folha{background:#fff;padding:20px 28px 22px;box-shadow:0 1px 6px #0002}header{text-align:center;margin-bottom:16px}header img{width:300px;max-width:80%;height:auto;display:block;margin:0 auto 10px}h1{font-family:Verdana,Calibri,sans-serif;font-size:16px;line-height:1.35;margin:0;font-weight:700}h2{font-size:16px;margin:0 0 7px}p{margin:0 0 10px;line-height:1.35}.matricula{display:flex;align-items:center;flex-wrap:wrap;gap:7px 10px}.matricula small{font-size:13px}.aviso{font-weight:bold;margin:7px 0}.linha{display:grid;grid-template-columns:205px minmax(0,1fr);border:1px solid var(--borda);border-bottom:0;min-height:29px}.linha:last-child{border-bottom:1px solid var(--borda)}.linha>label,.rotulo{padding:4px 7px;display:flex;align-items:center;border-right:1px solid var(--borda)}input,select,button{font:inherit}input:not([type=checkbox]):not([type=file]),select{padding:4px 7px;color:var(--azul);font-weight:bold;min-width:0;background:#fff;border:0;border-radius:0;outline-offset:-2px;width:100%}input::placeholder{color:#6681a0;font-weight:400}input:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid #4f81bd}select:disabled{color:#777;background:#f4f4f4;font-weight:normal}.responsabilidades{margin:17px 0 12px}.clausula{margin-bottom:10px}.responsabilidades a{color:#0000ff;overflow-wrap:anywhere}.data-termo{display:flex;justify-content:flex-end;margin:14px 0 0}.data{color:var(--azul);font-weight:bold;overflow-wrap:anywhere}.data{white-space:nowrap}.assinaturas{display:flex;gap:15%;justify-content:center;margin:48px 0 14px}.assinaturas div{border-top:1px solid black;width:42%;padding-top:4px;text-align:center}.observacoes{border:1px solid black;padding:6px 8px;font-size:14px;font-style:italic;margin:0}.acoes,.envio{background:#fff;margin-top:12px;padding:14px 18px;border:1px solid #aaa}.acoes p:last-child,.envio p:last-child{margin:8px 0 0}.acoes p:empty,.envio p:empty{display:none}button{border:1px solid #244879;background:#315c94;color:#fff;padding:9px 15px;font-weight:bold;cursor:pointer;border-radius:2px}button:disabled{opacity:.55;cursor:not-allowed}.nota{font-size:14px;color:#754a00}.envio form{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.envio form p{flex-basis:100%}.envio input{max-width:100%}[hidden]{display:none!important}
+@media(max-width:700px){main{margin:8px auto;padding:0 7px}.folha{padding:15px 12px}h1{font-size:14px}.linha{grid-template-columns: minmax(110px,34%) minmax(0,1fr)}.linha>label,.rotulo{font-size:14px}.data{display:block;margin-top:8px}.assinaturas{gap:8%;margin-top:40px}.assinaturas div{width:46%}.envio form{align-items:stretch;flex-direction:column}}
+@media print{@page{size:A4 landscape;margin:8mm}body{background:#fff}main{margin:0;max-width:none;padding:0}.folha{padding:0;box-shadow:none}.acoes,.envio{display:none!important}}
+
+.matricula select{width:auto;border:1px solid var(--borda)}.matricula-composta{display:flex;align-items:stretch;border:1px solid var(--borda);width:190px;max-width:100%}.matricula-composta #prefixo{padding:4px 6px;color:var(--azul);font-weight:bold;border-right:1px solid var(--borda);background:#f4f6f9}.matricula-composta input{flex:1;width:0}.matricula-composta input:disabled{background:#f4f4f4;font-size:13px}#funcao{text-transform:uppercase}
+/* Ajustes de acessibilidade e reflow, sem alterar o modelo fixo do PDF. */
+:root{--foco:#244879;--erro:#a11b1b;--espaco:.5rem}
+header img{aspect-ratio:738/195}
+input:not([type=file]),select,button{min-height:2.75rem}
+input::placeholder{color:#536c87}
+input:focus,select:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--foco);outline-offset:2px;position:relative;z-index:1}
+input[aria-invalid=true],select[aria-invalid=true]{box-shadow:inset 0 0 0 2px var(--erro)}
+button{max-width:100%;white-space:normal;overflow-wrap:anywhere}button:not(:disabled):hover{background:#244879}
+.matricula-composta{width:16rem;max-width:100%;min-width:0}.matricula select{max-width:100%}
+.matricula-composta #prefixo{display:flex;align-items:center}
+.linha>label{overflow-wrap:anywhere}.dados,.chefia,.envio{min-width:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:480px){.linha{grid-template-columns:minmax(0,1fr)}.linha>label{border-right:0;border-bottom:1px solid #ddd;padding-bottom:3px}.matricula{display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem}.matricula select,.matricula-composta{width:100%}.matricula small{font-size:.875rem}.assinaturas{gap:5%}.assinaturas div{width:47.5%;overflow-wrap:anywhere}.acoes button,.envio button{width:100%}.envio input{width:100%}}
+.selecao-unidade{min-width:0}.unidade-selecionada{margin:0;padding:0 .45rem .45rem;color:var(--azul);font-size:.875rem;line-height:1.35;overflow-wrap:anywhere}
+
+/* Instruções de envio por e-mail, fora do modelo PDF. */
+.envio{border-top:3px solid var(--azul)}.envio h2{color:var(--azul)}.passos-envio{padding-left:1.5rem;line-height:1.5;margin:.6rem 0 1rem}.passos-envio li+li{margin-top:.4rem}
+.copia-linha{margin-top:.85rem;min-width:0}.copia-linha label{display:block;font-weight:bold;margin-bottom:.35rem}.copia-controle{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;align-items:stretch}.copia-controle input[readonly],.copia-controle textarea[readonly]{font:inherit;font-weight:bold;color:var(--azul);border:1px solid #7890ab;background:#f4f6f9;padding:.55rem;width:100%;min-width:0;resize:vertical}.copia-controle textarea:focus{outline:3px solid var(--foco);outline-offset:2px}.nota-envio{font-size:.9rem;color:#414141;margin-top:1rem}#copiaStatus{color:var(--azul);font-weight:bold;margin-top:.6rem}
+@media(max-width:600px){.copia-controle{grid-template-columns:minmax(0,1fr)}.copia-controle button{width:100%}}
+</style>
 </head>
 <body>
 <main>
 <noscript><p class="nota">Ative o JavaScript para emitir o termo. Nenhum dado será enviado sem o sistema.</p></noscript>
 <form id="termo" method="post" autocomplete="off">
 <article class="folha" aria-label="Termo de Responsabilidade">
-<header><img id="logo" src="assets/logo.webp" alt="Cidade de Cubatão" width="738" height="195"><h1>TERMO DE RESPONSABILIDADE<br>CADASTRO DE USUÁRIO DO E-MAIL CORPORATIVO</h1></header>
+<header><img id="logo" src="data:image/webp;base64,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" alt="Cidade de Cubatão" width="738" height="195"><h1>TERMO DE RESPONSABILIDADE<br>CADASTRO DE USUÁRIO DO E-MAIL CORPORATIVO</h1></header>
 <div class="matricula"><label for="vinculo">Vínculo (*):</label><select id="vinculo" name="vinculo" required><option value="">Selecione</option><option value="servidor">Servidor</option><option value="estagiario">Estagiário</option><option value="aprendiz">Aprendiz</option></select><label for="matricula">Matrícula (*):</label><div class="matricula-composta"><span id="prefixo" aria-hidden="true" hidden></span><input id="matricula" name="matricula" required disabled inputmode="numeric" aria-describedby="exemplo-matricula" placeholder="Selecione o vínculo"></div><small id="exemplo-matricula" aria-live="polite">Selecione o vínculo para informar a matrícula.</small></div>
 <p class="aviso">OBRIGATÓRIO QUE OS CAMPOS SEJAM DIGITADOS</p>
 <div class="dados">
@@ -41,8 +66,990 @@
 <div class="assinaturas"><div>Assinatura do Usuário</div></div>
 <p class="observacoes">Observações:<br>Todos os campos obrigatórios devem ser preenchidos corretamente e não serão aceitos termos sem assinatura do usuário.</p>
 </article>
-<div class="acoes"><p id="configAviso" class="nota" hidden></p><button id="gerar" type="submit" disabled>Baixar Termo de Responsabilidade (PDF)</button><p id="geracaoStatus" role="status" aria-live="polite"></p></div>
+<div class="acoes"><button id="gerar" type="submit" disabled>Baixar Termo de Responsabilidade (PDF)</button><p id="geracaoStatus" role="status" aria-live="polite"></p></div>
 </form>
-<section class="envio" id="envio" hidden aria-labelledby="titulo-envio"><h2 id="titulo-envio">Envio do Termo assinado</h2><p>Assine o PDF digitalmente ou imprima, assine e digitalize em PDF. Depois, selecione o termo assinado para envio.</p><form id="formEnvio" method="post"><label for="arquivo">Termo PDF assinado (*)</label><input id="arquivo" type="file" accept="application/pdf,.pdf" required><button type="submit" id="enviar">Enviar Termo assinado</button><p id="envioStatus" role="status" aria-live="polite"></p></form></section>
+<section class="envio" id="envio" aria-labelledby="titulo-envio">
+<h2 id="titulo-envio">Envio do Termo de Responsabilidade por e-mail</h2>
+<ol class="passos-envio"><li>Preencha todos os campos obrigatórios e clique em <strong>Baixar Termo de Responsabilidade (PDF)</strong>.</li><li>Assine o PDF digitalmente ou imprima, assine e digitalize em PDF. Somente o usuário deve assinar.</li><li>Abra seu e-mail, crie uma mensagem com o destinatário e o assunto abaixo, anexe o PDF assinado e envie.</li></ol>
+<div class="copia-linha"><label for="email-destino">E-mail (destinatário)</label><div class="copia-controle"><input id="email-destino" type="text" readonly value="informatica@cubatao.sp.gov.br"><button type="button" id="copiar-email">Copiar e-mail</button></div></div>
+<div class="copia-linha"><label for="email-assunto">Assunto</label><div class="copia-controle"><textarea id="email-assunto" readonly rows="2">Termo de Responsabilidade E-mail Coporativo</textarea><button type="button" id="copiar-assunto">Copiar assunto</button></div></div>
+<p id="copiaStatus" role="status" aria-live="polite"></p>
+<p class="nota-envio">O envio é manual: este formulário não envia e-mails, não anexa arquivos automaticamente e não confirma o recebimento do termo.</p>
+</section>
 </main>
+<script>/* Fonte: Organograma do projeto.pdf (SEI! - UNIDADES ORGANIZACIONAIS - CUBAT.xlsx). */
+window.PMC_CONFIG = {
+  lotacoes: [
+  {
+    "nome": "CONST - CONSELHOS, COMISSÕES E GRUPOS",
+    "setores": [
+      "CASM - COMISSÃO DE AUXÍLIOS E SUBVENÇÕES DO MUNICÍPIO",
+      "CEDT - COMISSÃO DA EQUIPE DE TRANSIÇÃO",
+      "CIPAA - COMISSÃO INTERNA DE PREVENÇÃO DE ACIDENTES E ASSÉDIO",
+      "CIZ - COMISSÃO INVASÃO ZERO",
+      "CME - CONSELHO MUNICIPAL DE EDUCAÇÃO",
+      "CMHAB - CONSELHO MUNICIPAL DE HABITAÇÃO",
+      "COMDEMA - CONSELHO MUNICIPAL DE MEIO AMBIENTE",
+      "COMISS-GRUPOS-034 - Comissão do Bom Empreendedor",
+      "COMISS-GRUPOS-032 - Comissão do Concurso Público",
+      "COMISS-GRUPOS-029 - COMISSÃO ESPECIAL DE ANISTIA",
+      "CONDEPAC - CONSELHO E DEFESA DO PATRIMONIO CULTURAL DE CUBATÃO",
+      "COMISS-GRUPOS-030 - Conselho de Acompanhamento e Controle Social do FUNDEB",
+      "CMAS - CONSELHO MUNICIPAL DE ASSISTÊNCIA SOCIAL DE CUBATÃO",
+      "CAE/COMAE - Conselho Municipal de de Alimentação Escolar",
+      "COMPIR - Conselho Municipal de Promoção da Igualdade Racial de Cubatão",
+      "CMI - CONSELHO MUNICIPAL DO IDOSO",
+      "CMDCA - CONSELHO MUNICIPAL DOS DIREITOS DA CRIANÇA E DO ADOLESCENTE DE CUBATÃO",
+      "COMDEF - CONSELHO MUNICIPAL DOS DIREITOS DA PESSOA COM DEFICIÊNCIA",
+      "CONST-001 - CONSELHO TUTELAR",
+      "CONTRIM - CONSELHO TRIBUTÁRIO MUNICIPAL",
+      "COPEDEMC - COMISSÃO PERMANENTE DE DESENVOLVIMENTO ECONÔMICO DO MUNICÍPIO DE CUBATÃO",
+      "COPRE - COMISSÃO DE PROMOÇÃO E READAPTAÇÃO DE PESSOAL",
+      "COPRE-PGV - COMISSÃO PERMANENTE PARA REVISÃO E ELABORAÇÃO DA PLANTA GENÉRICA DE VALORES DO MUNICÍPIO",
+      "COTRAPM - COMISSÃO PARA TRATAR DA REVISÃO DAS APOSENTADORIAS E DAS PENSÕES POR MORTE",
+      "CPACO - COMISSÃO PERMANENTE DE ANÁLISE DO CÓDIGO DE OBRAS E EDIFICAÇÕES",
+      "CPAD - COMISSÃO PERMANENTE DE AVALIAÇÃO DE DOCUMENTOS",
+      "CPAUS - COMISSÃO PERMANENTE DE ANALISE E USO DO SOLO",
+      "CPEIV - COMISSÃO PERMANENTE DE ESTUDO DE IMPACTO DE VIZINHANÇA",
+      "CPLI - COMISSÃO PERMANENTE DE LICITAÇÃO I",
+      "CPLII - COMISSÃO PERMANENTE DE LICITAÇÃO II",
+      "CPLOC - COMISSÃO PERMANENTE PARA ANÁLISE E DELIBERAÇÃO DE PROJETOS DE LEGALIZAÇÃO DE OBRAS PARTICULARES CLANDESTINAS NESTE MUNICÍPIO",
+      "CPLOC - COMISSÃO PERMANENTE PARA LEGALIZAÇÃO DE OBRAS CLANDESTINAS",
+      "CPP-1 - COMISSÃO PROCESSANTE PERMANENTE 1",
+      "CPP-2 - COMISSÃO PROCESSANTE PERMANENTE 2",
+      "CPP-3 - COMISSÃO PROCESSANTE PERMANENTE 3",
+      "CPP-4 - COMISSÃO PROCESSANTE PERMANENTE 4",
+      "CRMIO - COMISSÃO DE RECOLHIMENTO DE MATERIAIS INSERVÍVEIS E OBSOLETOS",
+      "ESTPRB - COMISSÃO DE ESTAGIO PROBATORIO",
+      "COMISS-GRUPOS-027 - GRUPO PERMANENTE DE TRABALHO DE ESTUDOS DA REFORMA TRIBUTÁRIA E ELABORAÇÃO LEGISLATIVA FISCAL E TRIBUTÁRIA"
+    ]
+  },
+  {
+    "nome": "CGM - CONTROLADORIA GERAL",
+    "setores": [
+      "CGM-005 - OUVIDORIA MUNICIPAL DA GCM",
+      "CGM-002 - OUVIDORIA PUBL MUNIC DA EDUCAÇÃO",
+      "CGM-003 - OUVIDORIA PUBL MUNICIPAL DE SAUDE",
+      "CGM-004 - OUVIDORIA PÚBLICA GERAL",
+      "CGM-006 - SUBCONTROLADORIA GERAL DO MUNICÍPIO"
+    ]
+  },
+  {
+    "nome": "GP - GABINETE DO PREFEITO",
+    "setores": [
+      "GP-001 - ASSES ESPECIAL DE POLITICAS ESTRATEGICAS",
+      "GP-002 - ASSESSORIA ESPECIAL DO PREFEITO",
+      "GP-008 - CHEFIA DO GABINETE DO PREFEITO",
+      "GP-003 - DIVISÃO DE APOIO ADMINISTRATIVO GP",
+      "GP-004 - FUNDO SOCIAL DE SOLIDARIEDADE",
+      "GP-006 - SERVICO ADM FINANCEIRO DO FSS",
+      "GP-009 - SERVIÇO DE EXPEDIENTE/ CH DO GP",
+      "GP-007 - SERVIÇO DE EXPEDIENTE (GP)"
+    ]
+  },
+  {
+    "nome": "GVP - GABINETE DO VICE PREFEITO",
+    "setores": [
+      "GVP-006 - AGENDA2030",
+      "GVP-010 - ASSESSOR POLÍTICO",
+      "GVP-005 - ASSESSORIA ESPECIAL DE COORDENACAO DOS OBJETIVOS DE DESENVOLVIMENTO SUSTENTAVEL",
+      "ODS - ASSESSORIA ESPECIAL DE COORDENAÇÃO DOS OBJETIVOS DE DESENVOLVIMENTO SUSTENTÁVEL",
+      "GVP-001 - DIVISAO DE PLANEJAMENTO E CONTROLE DOS OBJETIVOS DE DESENVOLVIMENTO SUSTENTAVEL",
+      "GVP-008 - DIVISAO DE PLANEJAMENTO E CONTROLE DOS OBJETIVOS DE DESENVOLVIMENTO SUSTENTAVEL",
+      "GVP-003 - SERVICO DE DESENVOLVIMENTO TECNICO GESTAO E ACOMPANHAMENTO DA PARTICIPACAO DIRETA DOS RESULTADOS",
+      "GVP-009 - SERVICO DE DESENVOLVIMENTO TECNICO GESTAO E ACOMPANHAMENTO DA PARTICIPACAO DIRETA DOS RESULTADOS",
+      "GVP-004 - SERVICO DE EXPEDIENTE (VICE-PREF)"
+    ]
+  },
+  {
+    "nome": "PGM - PROCURADORIA GERAL",
+    "setores": [
+      "PGM-001 - COORD DA PROCURADORIA ADMINISTRATIVA",
+      "PGM-002 - COORD DA PROCURADORIA DO MEIO AMBIENTE",
+      "PGM-003 - COORD DA PROCURADORIA FISCAL",
+      "PGM-004 - COORD DA PROCURADORIA JUDICIAL",
+      "PGM-005 - COORD DO PATRIMONIO IMOBILIARIO",
+      "PGM-023 - COORDENADORIA DA PROCURADORIA DO MEIO AMBIENTE",
+      "PGM-006 - DEPARTAMENTO DE PRECATORIOS E CÁLCULOS",
+      "PGM-007 - DIVISÃO ADMINISTRATIVA",
+      "PGM-017 - GABINETE DO PROCURADOR GERAL",
+      "PGM-020 - SERVIÇO ADMINISTRATIVO FISCAL E DA DIVIDA ATIVA",
+      "PGM-009 - SERVIÇO DE EXPEDIENTE (PROC GERAL)",
+      "PGM-010 - SERVICO DE PRECATORIOS",
+      "PGM-011 - SUB-PROCURADORIA GERAL",
+      "PGM-022 - SUPERVISÃO ADMINISTRATIVA DO PATRIMÔNIO IMOBILIÁRIO",
+      "PGM-018 - SUPERVISAO DA CONTADORIA JUDICIAL",
+      "PGM-012 - SUPERVISAO DA PROCURADORIA FISCAL",
+      "PGM-013 - SUPERVISAO DE ASSUNTOS JUR ADMINISTRATI",
+      "PGM-019 - SUPERVISÃO DE CONTRATOS ADMINISTRATIVOS E LICITAÇÕES",
+      "PGM-014 - SUPERVISAO DE EXECUCAO FISCAL",
+      "PGM-015 - SUPERVISAO DE RELACOES DO TRABALHO",
+      "PGM-016 - SUPERVISAO DE RELACOES INSTITUCIONAIS",
+      "PGM-021 - SUPERVISÃO JUDICIAL DO PATRIMÔNIO IMOBILIÁRIO"
+    ]
+  },
+  {
+    "nome": "SEGOV - SECRETARIA DE GOVERNO",
+    "setores": [
+      "SEGOV-001 - ASSES ESPECIAL DE POLITICAS ESTRATEGICAS",
+      "SEGOV-002 - ASSES GOV DE SEGURANÇA PUBLICA",
+      "SEGOV-003 - ASSES GOVERNAMENTAL DE DESENVOLVIMENTO",
+      "SEGOV-004 - ASSES PROG COVERNAMENTAL DE EDUCAÇÃO",
+      "SEGOV-005 - ASSES PROG GOV DE ASSISTENCIA SOCIAL",
+      "SEGOV-006 - ASSES PROG GOV DE ESPORTE E LAZER",
+      "SEGOV-007 - ASSES PROG GOV DE MEIO AMBIENTE",
+      "SEGOV-008 - ASSES PROG GOVERNAMENTAL DE CULTURA",
+      "SEGOV-009 - ASSES PROG GOVERNAMENTAL DE HABITAÇÃO",
+      "SEGOV-010 - ASSES PROG GOVERNAMENTAL DE SAUDE",
+      "SEGOV-011 - ASSES PROG GOVERNAMENTAL DE TURISMO",
+      "SEGOV-012 - ASSESSORIA ASSUNTOS ESTRATÉGICOS",
+      "SEGOV-013 - ASSESSORIA ESPECIAL DO PREFEITO",
+      "SEGOV-014 - ASSESSORIA POLITICA",
+      "SEGOV-021 - COORDENADORIA DE PROJETOS",
+      "SEGOV-015 - DIVISÃO APOIO ADMINISTRATIVO",
+      "SEGOV-016 - FUNDO SOCIAL DE SOLIDARIEDADE",
+      "SEGOV-022 - GABINETE DO SECRETÁRIO MUNICIPAL DE GOVERNO",
+      "SEGOV-017 - JUNTA DO SERVICO MILITAR",
+      "SEGOV-018 - OUVIDORIA PUBLICA MUNICIPAL DE GOVERNO",
+      "SEGOV-023 - SECRETARIA ADJUNTA/ SEGOV",
+      "SEGOV-020 - SERVICO DE EXP DA SEC DE GOVERNO"
+    ]
+  },
+  {
+    "nome": "SMSPC - SECRETARIA MUN DE SEG PUBLICA CIDADANIA",
+    "setores": [
+      "SMSPC-001 - ASSESSORIA DE PROGRAMA GOVERNAMENTAL DE ASSUNTOS INTITUCIONAIS EM SEGURANÇA",
+      "SMSPC-002 - ASSESSORIA DE PROGRAMA GOVERNAMENTAL DE CONTROLE DE ACESSO",
+      "SMSPC-003 - ASSESSORIA DE PROGRAMA GOVERNAMENTAL DE EDUCAÇAO EM SEGURANÇA",
+      "SMSPC-020 - ASSESSORIA DE PROGRAMA GOVERNAMENTAL DE MONITORAMENTO",
+      "SMSPC-021 - ASSESSORIA DE PROGRAMA GOVERNAMENTAL DE PROJETOS EM SEGURANÇA PUBLICA",
+      "SMSPC-004 - ASSESSORIA DE PROGRAMA GOVERNAMENTAL DE SEGURANÇA URBANA",
+      "SMSPC-022 - ASSESSORIA DE PROGRAMA GOVERNAMENTAL DE VIGILANCIA ELETRONICA",
+      "SMSPC-029 - ASSESSORIA DE RELAÇÕES DE GOVERNO/ SMSPC",
+      "SMSPC-005 - ASSESSORIA DO PROGRAMA GOVERNAMENTAL INVASAO ZERO",
+      "SMSPC-006 - ASSESSORIA GOVERNAMENTAL DE VIGILANCIA PATRIMONIAL",
+      "SMSPC-034 - COMANDANTE DA GUARDA CIVIL MUNICIPAL",
+      "SMSPC-007 - COORD MUNICIPAL DE PROTECAO E DEFESA CIVIL",
+      "SMSPC-033 - CORREGEDORIA DA GUARDA CIVIL MUNICIPAL",
+      "SMSPC-008 - DEPARTAMENTO ADM FINANCEIRO DE SEGURANCA PUBLICA E CIDADANIA",
+      "SMSPC-009 - DEPARTAMENTO DE CONTROLE E CONTENÇAO DE OCUPAÇOES",
+      "SMSPC-010 - DEPARTAMENTO DE SEGURANCA URBANA",
+      "SMSPC-023 - DEPARTAMENTO DE VIGILANCIA PATRIMONIAL",
+      "SMSPC-032 - DEPARTAMENTO DO CENTRO OPERACIONAL DE MONITORAMENTO",
+      "SMSPC-011 - DIVISÃO DA COMISSÃO MUNIC DEFESA CIVIL",
+      "SMSPC-012 - DIVISAO DE PLANEJAMENTO ORÇAMENTARIO CONTRATOS CONVENIOS E PARCERIAS",
+      "SMSPC-013 - DIVISÃO DE VIDEO MONITORAMENTO",
+      "SMSPC-014 - DIVISÃO DE VIGILANCIA PATRIMONIAL",
+      "SMSPC-028 - GABINETE DO SECRETÁRIO DE SEGURANÇA PÚBLICA E CIDADANIA",
+      "SMSPC-015 - GUARDA CIVIL MUNICIPAL",
+      "SMSPC-036 - INSPETORES DA GUARDA CIVIL MUNICIPAL",
+      "SMSPC-025 - SECRETARIA ADJUNTA DE SEGURANCA PUBLICA E CIDADANIA",
+      "SMSPC-026 - SERVIÇO DE EXPEDIENTE (ADM FINANCEIRO DE SEGURANÇA PUBLICA)",
+      "SMSPC-018 - SERVIÇO DE EXPEDIENTE COMPDEC",
+      "SMSPC-027 - SERVIÇO DE EXPEDIENTE (CONTROLE E CONTENÇAO DE OCUPAÇOES)",
+      "SMSPC-030 - SERVIÇO DE EXPEDIENTE DA COORDENAÇÃO MUNICIPAL DA DEFESA CIVIL",
+      "SMSPC-031 - SERVIÇO DE EXPEDIENTE - DEPARTAMENTO DE SEGURANÇA URBANA",
+      "SMSPC-017 - SERVIÇO DE EXPEDIENTE (SEGURANÇA)",
+      "SMSPC-019 - SERVICO EXPEDIENTE VIGILANCIA PATRIMONIAL",
+      "SMSPC-035 - SUBCOMANDANTE DA GURDA CIVIL MUNICIPAL",
+      "SMSPC-037 - SUBINSPETORES DA GUARDA CIVIL MUNICIPAL"
+    ]
+  },
+  {
+    "nome": "SECIT - SECRETARIA MUNICIPAL DA CIENCIA INOVACAO E TECNOLOGIA",
+    "setores": [
+      "SECIT-001 - DEP DE TECNOLOGIA E MODERNIZACAO DA INFORMACAO DOS SERVICOS PUBLICOS",
+      "SECIT-012 - DEPARTAMENTO DE CIENCIA E INOVACAO",
+      "SECIT-013 - DEPARTAMENTO DE INCLUSAO DIGITAL",
+      "SECIT-014 - DIVISAO DE FOMENTO A PESQUISA CIENTIFICA E INOVACAO",
+      "SECIT-017 - DIVISÃO DE FOMENTO À PESQUISA CIENTÍFICA E INOVAÇÃO",
+      "SECIT-016 - DIVISÃO DE PLANEJAMENTO ORÇAMENTÁRIO, CONTRATOS, CONVÊNIOS E PARCERIAS",
+      "SECIT-002 - DIVISAO DE SISTEMAS DE BANCO DE DADOS E CADASTRO MULTIFINALITARIO",
+      "SECIT-003 - DIVISAO DE TECNOLOGIA MODERNIZACAO DOS SERVICOS PUBLICOS E ATENDIMENTO AO CIDADAO",
+      "SECIT-015 - GABINETE DO SECRETÁRIO",
+      "SECIT-004 - SECRETARIA ADJUNTA (CIENCIA INOVACAO E TECNOLOGIA)",
+      "SECIT-006 - SERVICO DE EXPEDIENTE (CIENCIA INOVACAO E TECNOLOGIA)",
+      "SECIT-007 - SERVIÇO DE INCLUSAO DIGITAL",
+      "SECIT-008 - SERVICO DE INFORMATICA",
+      "SECIT-009 - SERVICO DE MANUTENCAO E SUPORTE",
+      "SECIT-010 - SERVICO DE PROJETOS E TREINAMENTO DE PESSOAL",
+      "SECIT-011 - SERVICO DE TELEFONIA E REDE"
+    ]
+  },
+  {
+    "nome": "SMDH - SECRETARIA MUNICIPAL DA MULHER E DOS DIREITOS HUMANOS",
+    "setores": [
+      "SMDH-013 - ASSESSORIA DE POLITICAS PUBLICAS DE IGUALDADE RACIAL",
+      "SMDH-014 - ASSESSORIA DE POLITICAS PUBLICAS PARA MULHERES",
+      "SMDH-015 - ASSESSORIA DE RELACOES DE GOVERNO (SECRETARIA DA MULHER)",
+      "SMDH-016 - DEPARTAMENTO DE IGULDADE RACIAL E ETNICA",
+      "SMDH-001 - DEPARTAMENTO DE PERIFERIAS",
+      "SMDH-002 - DEPARTAMENTO DE POLITICAS PARA A DIVERSIDADE",
+      "SMDH-003 - DEPARTAMENTO DE POLITICAS PARA A IGUALDADE RACIAL E ETNICA",
+      "SMDH-017 - DEPARTAMENTO DE POLITICAS PARA MULHERES",
+      "SMDH-004 - Divisao De Artic Estrat E Inters Em Politicas Para A Igul Racial E Etnica",
+      "SMDH-005 - DIVISAO DE ARTICULACAO DE POLITICAS PUBLICAS NAS PERIFERIAS",
+      "SMDH-006 - DIVISAO DE ARTICULACAO ESTRATEGICA E INTERSETORIALIDADE EM POLITICAS PARA A DIVERSIDADE",
+      "SMDH-018 - DIVISAO DE ARTICULACAO ESTRATEGICA E INTERSETORIALIDADE EM POLITICAS PARA MULHERES",
+      "SMDH-007 - DIVISAO DE PLANEJAMENTO ORCAMENTARIO CONTRATOS CONVENIOS E PARCERIAS",
+      "SMDH-021 - GABINETE DO SECRETÁRIO",
+      "SMDH-008 - SECRETARIA ADJUNTA (SECRETARIA DA MULHER)",
+      "SMDH-010 - SERVICO DE APOIO AOS CONSELHOS E FUNDOS MUNICIPAIS",
+      "SMDH-019 - SERVICO DE EMPREENDEDORISMO E ECONOMIA SOLIDARIA PERIFERICA",
+      "SMDH-020 - SERVICO DE EXPEDIENTE (SECRETARIA DA MULHER)",
+      "SMDH-011 - SERVICO DE FOMENTO A CIDADANIA NAS PERIFERIAS",
+      "SMDH-012 - SERVICO DE FOMENTO A CULTURA ESPORTES E LAZER NAS PERIFERIAS"
+    ]
+  },
+  {
+    "nome": "SEMAS - SECRETARIA MUNICIPAL DE ASSIST SOCIAL",
+    "setores": [
+      "SEMAS-001 - ASSESSORIA DE POL PUBLICAS (DEFICIENTES)",
+      "SEMAS-026 - ASSESSORIA DE POLÍTICAS DE PREVENÇÃO À DEPENDÊNCIA QUÍMICA",
+      "SEMAS-025 - ASSESSORIA DE POLÍTICAS PARA IDOSO",
+      "SEMAS-002 - ASSESSORIA DE POLITICAS PARA JUVENTUDE",
+      "SEMAS-003 - COORDENACAO CENTRO DE CADASTRAMENTO SOCIAL",
+      "SEMAS-004 - COORDENACAO CENTRO POP",
+      "SEMAS-005 - COORDENACAO CRAS CENTRO",
+      "SEMAS-006 - COORDENACAO CRAS CEU DAS ARTES",
+      "SEMAS-007 - COORDENACAO CRAS RUBENS LARA",
+      "SEMAS-008 - COORDENACAO CRAS VILA NATAL",
+      "SEMAS-009 - COORDENACAO CREAS",
+      "SEMAS-010 - COORDENACAO UNIDADE DE ACOLHIMENTO CRIANCA E ADOLESCENTE",
+      "SEMAS-011 - DEPARTAMENTO DE PROTEÇÃO SOCIAL BASICA",
+      "SEMAS-012 - DEPARTAMENTO DE PROTEÇÃO SOCIAL ESPECIAL",
+      "SEMAS-013 - DIVISAO DE ALTA COMPLEXIDADE",
+      "SEMAS-021 - DIVISAO DE CAPACITAÇÃO, GERACAO DE RENDA E EDUCAÇÃO SOCIAL",
+      "SEMAS-029 - DIVISÃO DE CAPACITAÇÃO, GERAÇÃO DE RENDA E EDUCAÇÃO SOCIAL",
+      "SEMAS-030 - DIVISÃO DE ESTUDOS E PLANEJAMENTO SOCIAL",
+      "SEMAS-027 - DIVISÃO DE INCLUSÃO PRODUTIVA",
+      "SEMAS-022 - DIVISAO DE MEDIA COMPLEXIDADE",
+      "SEMAS-034 - DIVISÃO DE MÉDIA COMPLEXIDADE",
+      "SEMAS-014 - DIVISAO DE PROGRAMAS COMUNITARIOS",
+      "SEMAS-031 - DIVISÃO DE PROGRAMAS DA CRIANÇA E DO ADOLESCENTE",
+      "SEMAS-028 - DIVISÃO DE SEGURANÇA ALIMENTAR",
+      "SEMAS-024 - GABINETE DO SECRETÁRIO",
+      "SEMAS-023 - SECRETARIA ADJUNTA (SEMAS)",
+      "SEMAS-016 - SERVICO DE ACOLHIMENTO ADULTO FAMILIAR E PARA IDOSOS",
+      "SEMAS-032 - SERVIÇO DE APOIO À CRIANÇA E ADOLESCENTE",
+      "SEMAS-017 - SERVICO DE CONTROLE SOCIAL",
+      "SEMAS-018 - SERVICO DE EXPEDIENTE (ASSIST SOCIAL)",
+      "SEMAS-019 - SERVICO DE GESTAO DO TRABALHO",
+      "SEMAS-033 - SERVIÇO DE TRIAGEM E ATENÇÃO ÀS UNIDADES DE ABRIGAMENTO",
+      "SEMAS-020 - SERVICO DE VIGILANCIA SOCIOASSISTENCIAL"
+    ]
+  },
+  {
+    "nome": "SEJUR - SECRETARIA MUNICIPAL DE ASSUNTOS JURIDIC",
+    "setores": [
+      "SEJUR-001 - COORD PROTEÇÃO DE DEFESA DO CONSUMIDOR",
+      "SEJUR-013 - CPP'S",
+      "SEJUR-002 - DIVISÃO DE APOIO JURIDICO",
+      "SEJUR-003 - DIVISÃO DE ASSUNTOS LEGISLATIVOS",
+      "SEJUR-004 - DIVISÃO JURIDICO ADMINSTRATIVO",
+      "SEJUR-011 - GABINETE DO SECRETÁRIO DE ASSUNTOS JURÍDICOS",
+      "SEJUR-012 - SECRETARIA ADJUNTA DE ASSUNTOS JURÍDICOS",
+      "SEJUR-009 - SERVICO DE APOIO JURIDICO SOCIAL",
+      "SEJUR-010 - SERVICO DE CONTROLADORIA JURIDICA",
+      "SEJUR-006 - SERVICO DE EXPEDIENTE (JURIDICO)",
+      "SEJUR-007 - SERVICO DE PROT E DEFESA DO CONSUMIDOR",
+      "SEJUR-008 - SERVICO JURIDICO ADMINISTRATIVO"
+    ]
+  },
+  {
+    "nome": "SECOM - SECRETARIA MUNICIPAL DE COMUNICACAO SOCI",
+    "setores": [
+      "SECOM-011 - ASSESSORIA DE RELAÇÕES DE GOVERNO/ SECOM",
+      "SECOM-001 - DEPARTAMENTO DE COMUNICACAO",
+      "SECOM-002 - DEPARTAMENTO DE IMPRENSA",
+      "SECOM-013 - DIÁRIO OFICIAL",
+      "SECOM-003 - DIVISÃO DE CERIMONIAL",
+      "SECOM-004 - DIVISAO DE PUBLICIDADE",
+      "SECOM-005 - DIVISAO DE RELACOES PUBLICAS",
+      "SECOM-010 - GABINETE DO SECRETÁRIO DE COMUNICAÇÃO SOCIAL",
+      "SECOM-012 - SECRETARIA ADJUNTA DE COMUNICAÇÃO SOCIAL",
+      "SECOM-007 - SERVIÇO DE CERIMONIAL",
+      "SECOM-008 - SERVIÇO DE EXPEDIENTE (COM SOCIAL)",
+      "SECOM-009 - SERVIÇO DE IMPRENSA"
+    ]
+  },
+  {
+    "nome": "SECULT - SECRETARIA MUNICIPAL DE CULTURA",
+    "setores": [
+      "SECULT-001 - DEP ARTICULAÇAO INTITUCIONAL E AÇÃO CULT",
+      "SECULT-002 - DEP POL PUBLICAS P DIVERSIDADE CULTURAL",
+      "SECULT-003 - DIVISAO ARTICULAÇÃO INTITUC E AÇAO CULT",
+      "SECULT-004 - DIVISAO DE BIBLIOTECAS E ARQUIVO",
+      "SECULT-013 - GABINETE DO SECRETÁRIO DE CULTURA",
+      "SECULT-014 - SECRETARIA ADJUNTA DE CULTURA",
+      "SECULT-006 - SERVICO DE AÇÕES CULTURAIS",
+      "SECULT-007 - SERVIÇO DE APOIO A PROJETOS DIVER CULT",
+      "SECULT-008 - SERVICO DE BIBLIOTECAS E ARQUIVO",
+      "SECULT-009 - SERVICO DE CRIACOES ARTISTICAS",
+      "SECULT-010 - SERVICO DE EXPEDIENTE (CULTURA )",
+      "SECULT-011 - SERVIÇO DE POL PUBLICAS DIVERS CULTURAL",
+      "SECULT-012 - SERVICO DE SOM E AUDIO VISUAL"
+    ]
+  },
+  {
+    "nome": "SEDUC - SECRETARIA MUNICIPAL DE EDUCACAO",
+    "setores": [
+      "SEDUC-215 - ASSESSORIA DE RELAÇÕES DE GOVERNO/ SEDUC",
+      "FUNDAMENTAL - CEM GERALDO GUEDES I",
+      "SEDUC-004 - CEM GERALDO GUEDES II",
+      "SEDUC-216 - CEMEAD / UAB",
+      "SEDUC-218 - CENTRAL DE VAGAS",
+      "SEDUC-007 - CENTRO DE APOIO PEDAGÓGICO E FORMACAO CONTINUADA",
+      "SEDUC-220 - CENTRO DE APOIO PEDAGÓGICO E FORMAÇÃO CONTINUADA",
+      "SEDUC-008 - CENTRO MUNICIPAL DE EDUCAÇÃO A DISTANCIA - CEMEAD UAB",
+      "CEU - MARTA JOSETE RAMOS IMPALEA I",
+      "CEU - MARTA JOSETE RAMOS IMPALEA III",
+      "SEDUC-019 - CONSELHO MUNICIPAL DE EDUCACAO",
+      "SEDUC-020 - CONSERVATORIO MUNICIPAL - ETMD IVANILDO REBOUÇAS DA SILVA",
+      "SEDUC-024 - DEPARTAMENTO DE EDUCAÇÃO INCLUSIVA",
+      "SEDUC-025 - DEPARTAMENTO DE ENSINO",
+      "SEDUC-026 - DEPARTAMENTO DE OBRAS E MANUTENCAO DE ESCOLAS MUNICIPAIS",
+      "SEDUC-027 - DEPARTAMENTO DE PLANEJAMENTO EDUCACIONAL",
+      "SEDUC-028 - DIVISAO DE ASSISTENCIA EDUCACIONAL",
+      "SEDUC-209 - DIVISÃO DE EDUCAÇÃO INCLUSIVA",
+      "SEDUC-029 - DIVISAO DE ENSINO",
+      "SEDUC-211 - DIVISAO DE MANUTENCAO",
+      "SEDUC-212 - DIVISAO DE PROJETOS E OBRAS",
+      "SEDUC-030 - ENSINO FUNDAMENTAL",
+      "SEDUC-031 - ENSINO INFANTIL PRE-ESCOLA",
+      "SEDUC-214 - GABINETE DO SECRETÁRIO DE EDUCAÇÃO",
+      "SEDUC-032 - SECRETARIA ADJUNTA (EDUCAÇÃO)",
+      "SEDUC-035 - SERVICO DE ALIMENTACAO ESCOLAR",
+      "SEDUC-037 - SERVICO DE BOLSAS DE ESTUDOS E PASSES ES",
+      "SEDUC-038 - SERVICO DE CONTROLE E CADASTRO DE PESSOA",
+      "SEDUC-039 - SERVIÇO DE CONVENIO EDUCAÇÃO INCLUSIVA",
+      "SEDUC-040 - SERVICO DE CRECHES",
+      "SEDUC-221 - SERVIÇO DE EDUCAÇÃO SOCIOEMOCIONAL",
+      "SEDUC-041 - SERVICO DE ENSINO DE JOVENS E ADULTOS",
+      "SEDUC-042 - SERVICO DE ENSINO FUNDAMENTAL E MEDIO",
+      "SEDUC-043 - SERVICO DE ENSINO PRE-ESCOLAR",
+      "SEDUC-044 - SERVICO DE EXPEDIENTE (EDUCACAO)",
+      "SEDUC-045 - SERVIÇO DE PLANEJAMENTO EDUCACIONAL",
+      "SEDUC-046 - SERVICO DE PROJETOS",
+      "SEDUC-047 - SERVIÇO DE SUPRIMENTOS DA EDUCAÇÃO",
+      "SEDUC-034 - SERVIÇO EDUCAÇÃO INCLUSIVA",
+      "SEDUC-217 - SUPERVISÃO DE ENSINO",
+      "SEDUC-219 - UME ANA LUIZA VICTOR DO COUTO",
+      "SEDUC-048 - UME ANTONIETA DE BARROS",
+      "SEDUC-050 - UME ANTONIO ORTEGA DOMINGUES",
+      "SEDUC-053 - UME ARACY ESTEVES SOARES CAMPOS",
+      "SEDUC-056 - UME BERNARDO JOSE MARIA DE LORENA",
+      "SEDUC-059 - UME DOM PEDRO I",
+      "SEDUC-063 - UME DR LUIZ PIERUZZI NETTO",
+      "SEDUC-066 - UME ESPIRITO SANTO",
+      "SEDUC-069 - UME ESTADO DA BAHIA",
+      "SEDUC-072 - UME ESTADO DE ALAGOAS",
+      "SEDUC-075 - UME ESTADO DE GOIAS",
+      "SEDUC-078 - UME ESTADO DE MINAS GERAIS",
+      "SEDUC-081 - UME ESTADO DE SANTA CATARINA",
+      "SEDUC-084 - UME ESTADO DE SAO PAULO",
+      "SEDUC-087 - UME ESTADO DO ACRE",
+      "SEDUC-090 - UME ESTADO DO AMAPA",
+      "SEDUC-093 - UME ESTADO DO AMAZONAS",
+      "SEDUC-096 - UME ESTADO DO CEARA",
+      "SEDUC-102 - UME ESTADO DO MARANHAO",
+      "SEDUC-105 - UME ESTADO DO MATO GROSSO",
+      "SEDUC-108 - UME ESTADO DO PARA",
+      "SEDUC-111 - UME ESTADO DO PERNAMBUCO",
+      "SEDUC-114 - UME ESTADO DO RIO GRANDE DO SUL",
+      "SEDUC-117 - UME ESTADO DO TOCANTINS",
+      "SEDUC-120 - UME JAIME JOAO OLCESE",
+      "SEDUC-123 - UME JARDIM CASQUEIRO",
+      "SEDUC-126 - UME JOAO RAMALHO",
+      "SEDUC-130 - UME JOSE FABIANO MADEIRA",
+      "SEDUC-213 - UME JOSE SEVERINO DA SILVA MIUDO",
+      "SEDUC-132 - UME LUCY FRANCO MONTORO",
+      "SEDUC-135 - UME LUIZ GUSTAVO DE LIMA",
+      "SEDUC-139 - UME LUIZA CORTEZ DA SILVA",
+      "SEDUC-142 - UME MARIA ALBERTINA PINHEIRO",
+      "SEDUC-148 - UME MARIA LIBERATA",
+      "SEDUC-150 - UME MARIA ROSA DA CRUZ M DA GUARDA",
+      "SEDUC-153 - UME MARIO DE OLIVEIRA MOREIRA",
+      "SEDUC-156 - UME NOSSA SENHORA DE FATIMA",
+      "SEDUC-160 - UME PADRE ANTONIO OLIVIERI FILHO",
+      "SEDUC-163 - UME PADRE JOSE DE ANCHIETA",
+      "SEDUC-166 - UME PADRE MANOEL DA NOBREGA",
+      "SEDUC-169 - UME PRINCESA ISABEL",
+      "SEDUC-172 - UME PROF ALMERINDA MONTEIRO DE CARVALHO",
+      "SEDUC-175 - UME PROF CELITA T SAMPAIO REIS",
+      "SEDUC-178 - UME PROF ELZA SILVA DOS SANTOS",
+      "SEDUC-181 - UME PROF MARTA MAGALI DA SILVA MADEIRA",
+      "SEDUC-184 - UME profa. MARIA DO ROSARIO LOPES FRANCO",
+      "SEDUC-188 - UME RUI BARBOSA",
+      "SEDUC-191 - UME SOFIA ZARZUR",
+      "SEDUC-194 - UME ULYSSES GUIMARAES",
+      "SEDUC-199 - UME USINA HENRY BORDEN",
+      "SEDUC-202 - UME VALE VERDE",
+      "SEDUC-205 - UME VEREADOR DOMINGOS PUCCIARIELLO",
+      "SEDUC-208 - UME VILA SAO JOSE"
+    ]
+  },
+  {
+    "nome": "SEMES - SECRETARIA MUNICIPAL DE ESPORTES E LAZER",
+    "setores": [
+      "SEMES-001 - ASSES RELAÇÕES DE GOVERNO (ESP E LAZER)",
+      "SEMES-002 - CENTRO ESP PROF AYRTON ROMERO DA NOBREGA",
+      "SEMES-003 - CENTRO ESPORTIVO ARMANDO CUNHA",
+      "SEMES-004 - CENTRO ESPORTIVO PITA",
+      "SEMES-005 - DEPARTAMENTO DE ESPORTES",
+      "SEMES-006 - DEPARTAMENTO DE LAZER",
+      "SEMES-007 - DIVISÃO DE ESPORTES COLETIVOS",
+      "SEMES-008 - DIVISAO DE ESPORTES INDIVIDUAIS",
+      "SEMES-015 - GABINETE DO SECRETÁRIO DE ESPORTES E LAZER",
+      "SEMES-009 - POLIESPORTIVO PROF ROBERTO DICK",
+      "SEMES-016 - SECRETARIA ADJUNTA DE ESPORTES E LAZER",
+      "SEMES-011 - SERVIÇO DE ESPORTES COLETIVOS",
+      "SEMES-012 - SERVIÇO DE ESPORTES INDIVIDUAIS",
+      "SEMES-013 - SERVICO DE EXPEDIENTE (ESP E LAZER)",
+      "SEMES-014 - SERVIÇO DE LAZER"
+    ]
+  },
+  {
+    "nome": "SEFIN - SECRETARIA MUNICIPAL DE FINANCAS",
+    "setores": [
+      "SEFIN - ASSESSORIA DE RELAÇÕES DE GOVERNO",
+      "SEFIN-001 - DEPARTAMENTO DA RECEITA",
+      "SEFIN-002 - DEPARTAMENTO DE FINANCAS",
+      "SEFIN-003 - DEPARTAMENTO DE PRESTACAO DE CONTAS",
+      "SEFIN-004 - DIVISAO CONTABIL",
+      "SEFIN-005 - DIVISAO DE CAD IMOBILIARIO E MOBILIARIO",
+      "SEFIN-006 - DIVISAO DE CONTR EXECUCAO ORCAMENTARIA",
+      "SEFIN-007 - DIVISAO DE FISCALIZACAO TRIBUTARIA",
+      "SEFIN-008 - DIVISAO DE TESOURARIA",
+      "SEFIN-009 - DIVISAO DE TRIB ARREC E DIVIDA ATIVA",
+      "SEFIN-019 - GABINETE DO SECRETÁRIO DE FINANÇAS",
+      "SEFIN-021 - SECRETARIA ADJUNTA DE FINANÇAS",
+      "SEFIN-011 - SERV DE CONTR EXECUÇÃO ORÇAMENTARIA",
+      "SEFIN-012 - SERVICO DE CLAS E ESCRITURACAO CONTABIL",
+      "SEFIN-013 - SERVICO DE EXPEDIENTE (SEFIN)",
+      "SEFIN-014 - SERVICO DE FISCALIZACAO NOTIFICACAO",
+      "SEFIN-015 - SERVIÇO DE PRESTAÇÃO DE CONTAS",
+      "SEFIN-016 - SERVIÇO DE TESOURARIA",
+      "SEFIN-017 - SERVICO DE TRIBUTOS NAO LANCADOS",
+      "SEFIN-018 - SERVICO DO PATRIMONIO MOBILIARIO"
+    ]
+  },
+  {
+    "nome": "SEGES - SECRETARIA MUNICIPAL DE GESTAO",
+    "setores": [
+      "SEGES-035 - ASSESSORIA DE RELAÇÕES DE GOVERNO/ SEGES",
+      "SEGES-001 - DEPARTAMENTO DE ABASTECIMENTO E NUTRICA",
+      "SEGES-002 - DEPARTAMENTO DE ADMINISTRACAO",
+      "SEGES-003 - DEPARTAMENTO DE GESTÃO DE PESSOAS",
+      "SEGES-004 - DEPARTAMENTO DE SUPRIMENTOS",
+      "SEGES-005 - DIV SAUDE OCUPACIONAL E SEG DO TRABALHO",
+      "SEGES-006 - DIVISÃO DE ABASTECIMENTO E NUTRIÇÃO",
+      "SEGES-007 - DIVISÃO DE ALMOXARIFADO",
+      "SEGES-008 - DIVISAO DE COMPRAS E ALIENACOES",
+      "SEGES-009 - DIVISAO DE COMUNICACOES",
+      "SEGES-010 - DIVISAO DE PESSOAL",
+      "SEGES-011 - DIVISAO DE RECURSOS HUMANOS",
+      "SEGES-012 - DIVISAO DE ZELADORIA",
+      "SEGES-016 - DRH CEDIDO COM RESSARCIMENTO AO ERARIO",
+      "DRH - CEDIDOS COM VENCIMENTOS",
+      "DRH - CEDIDOS SEM VENCIMENTOS",
+      "SEGES-034 - GABINETE DO SECRETÁRIO DE GESTÃO",
+      "SEGES-033 - SECRETARIA ADJUNTA (SEGES)",
+      "SEGES-018 - SERVICO DE ADMINISTRACAO",
+      "SEGES-019 - SERVIÇO DE ALMOXARIFADO",
+      "SEGES-020 - SERVICO DE ARQUIVO",
+      "SEGES-021 - SERVICO DE BENEFICIOS DO SERVIDOR",
+      "SEGES-022 - SERVIÇO DE CONTROLE DE PGTO",
+      "SEGES-023 - SERVICO DE EXPEDIENTE (GESTÃO)",
+      "SEGES-024 - SERVICO DE PESSOAL",
+      "SEGES-025 - SERVIÇO DE PROTOCOLO",
+      "SEGES-026 - SERVIÇO DE RECURSOS HUMANOS",
+      "SEGES-027 - SERVIÇO DE SAUDE OCUPACIONAL",
+      "SEGES-028 - SERVICO DE SEGURANCA DO TRABALHO",
+      "SEGES-029 - SERVIÇO DE SUPRIMENTOS",
+      "SEGES-030 - SERVICO DE TREINAMENTO DE PESSOAL",
+      "SEGES-031 - SERVICO SOCIAL DO TRABALHO",
+      "SEGES-032 - SERVICOS GRAFICOS"
+    ]
+  },
+  {
+    "nome": "SEHAB - SECRETARIA MUNICIPAL DE HABITACAO",
+    "setores": [
+      "SEHAB-001 - ASSE RELAÇÕES DO GOVERNO (HABITAÇÃO)",
+      "SEHAB-002 - DEPARTAMENTO AMBIENTAL",
+      "SEHAB-003 - DEPARTAMENTO DE DESENVOLVIMENTO COMUNITA",
+      "SEHAB-004 - DEPTO DE REGULARIZACAO FUNDIARIA",
+      "SEHAB-005 - DEPTO DE REGULARIZACAO URBANISTICA E PROJETOS HABITACIONAIS",
+      "SEHAB-006 - DIV DE URBANISMO E PROJ HABITACIONAIS",
+      "SEHAB-016 - DIVISAO AMBIENTAL",
+      "SEHAB-007 - DIVISAO DE DESENVOLVIMENTO COMUNITARIO",
+      "SEHAB-008 - DIVISAO DE PLANEJAMENTO ORÇAMENTÁRIO E CONTRATOS",
+      "SEHAB-009 - DIVISAO FUNDIARIA",
+      "SEHAB-017 - GABINETE DO SECRETÁRIO DE HABITAÇÃO",
+      "SEHAB-010 - SECRETARIA ADJUNTA HABITACAO",
+      "SEHAB-012 - SERVICO DE APOIO AO CONSELHO E AO FUNDO MUN DE HABITACAO",
+      "SEHAB-013 - SERVICO DE ATENDIMENTO HABITACIONAL",
+      "SEHAB-014 - SERVICO DE EXPEDIENTE (HABITAÇÃO)",
+      "SEHAB-015 - SERVICO DE TOPOGRAFIA"
+    ]
+  },
+  {
+    "nome": "SEMIPEE - SECRETARIA MUNICIPAL DE INDUSTRIA PORTO EMPREGO E EMPREENDEDORISMO",
+    "setores": [
+      "SEMIPEE-001 - ASSESSORIA DE RELAÇÕES GOVERNO (SEMED)",
+      "SEMIPEE-013 - DEPARTAMENTO DE ASSUNTOS PORTUÁRIOS",
+      "SEMIPEE-002 - DEPARTAMENTO DE EMPREGO E EMPREENDEDORISMO",
+      "SEMIPEE-003 - DEPARTAMENTO DE INDUSTRIA",
+      "SEMIPEE-014 - DIVISÃO DE ASSUNTOS PORTUÁRIOS",
+      "SEMIPEE-004 - DIVISÃO DE COMERCIO",
+      "SEMIPEE-010 - DIVISAO DE EMPREGO E EMPREENDEDORISMO",
+      "SEMIPEE-005 - DIVISÃO DE INDUSTRIA",
+      "SEMIPEE-012 - GABINETE DO SECRETÁRIO DE INDÚSTRIA, PORTO, EMPREGO E EMPREENDEDORISMO",
+      "SEMIPEE-011 - SECRETARIA ADJUNTA INDUSTRIA PORTO EMPREGO E EMPREENDEDORISMO",
+      "SEMIPEE-007 - SERVICO DE ACOES DE EMPREENDEDORISMO",
+      "SEMIPEE-008 - SERVICO DE ACOES DE EMPREGO",
+      "SEMIPEE-009 - SERVICO DE EXPEDIENTE (SEC IND PORTO EMP E EMPREENDEDORISMO)"
+    ]
+  },
+  {
+    "nome": "SESEP - SECRETARIA MUNICIPAL DE MAN URBANA E SER",
+    "setores": [
+      "SESEP-001 - ASSES RELAÇÕES DE GOVERNO (MANUT URBANA)",
+      "SESEP-002 - DEPARTAMENTO DE SERVICOS URBANOS E CONTRATOS",
+      "SESEP-003 - DEPARTAMENTO DE TRANSPORTE",
+      "SESEP-004 - DEPTO DE CONSERV DE PROPRIOS PUBLICOS",
+      "SESEP-005 - DIVISAO DE ACOMPANHAMENTO DE CONTRATOS",
+      "SESEP-006 - DIVISÃO DE CEMITERIO",
+      "SESEP-007 - DIVISAO DE CONSERVACAO",
+      "SESEP-008 - DIVISAO DE LIMP URBANA E MANUT JARDINS",
+      "SESEP-009 - DIVISÃO DE MANUTENÇÃO DE VEICULOS",
+      "SESEP-010 - DIVISÃO DE TRANSPORTE",
+      "SESEP-020 - GABINETE DO SECRETÁRIO DE MANUTENÇÃO E SERVIÇOS PÚBLICOS",
+      "SESEP-021 - SECRETARIA ADJUNTA/ SESEP",
+      "SESEP-012 - SERV CONSERV PROPRIOS MUNI E VIAS PUBLIC",
+      "SESEP-013 - SERVIÇO DE CEMITERIO",
+      "SESEP-019 - SERVIÇO DE CONTRATOS",
+      "SESEP-014 - SERVICO DE EXPEDIENTE (MANUT URBANA)",
+      "SESEP-015 - SERVIÇO DE GARAGEM",
+      "SESEP-016 - SERVIÇO DE JARDINS",
+      "SESEP-017 - SERVIÇO DE LIMPEZA URBANA",
+      "SESEP-018 - SERVIÇO DE OFICINA"
+    ]
+  },
+  {
+    "nome": "SEMAM - SECRETARIA MUNICIPAL DE MEIO AMBIENTE SEGURANÇA CLIMÁTICA E BEM ESTAR ANIMAL",
+    "setores": [
+      "SEMAM-021 - AGENDA AMBIENTAL NA ADMINISTRAÇÃO PÚBLICA",
+      "SEMAM-012 - ASSESSORIA DE RELAÇÕES DE GOVERNO/ SEMAM",
+      "SEMAM-023 - CONSELHO MUNICIPAL DE SANEAMENTO AMBIENTAL",
+      "SEMAM-022 - CONSELHO MUNICIPAL DO MEIO AMBIENTE",
+      "SEMAM-001 - DEPARTAMENTO DE EDUCACAO AMBIENTAL",
+      "SEMAM-002 - DEPARTAMENTO DE LICENCIAMENTO AMBIENTAL",
+      "SEMAM-003 - DEPARTAMENTO DE POLITICAS PARA O BEM ESTAR ANIMAL",
+      "SEMAM-004 - DEPARTAMENTO DE SANEAMENTO E GESTAO AMBI",
+      "SEMAM-018 - DEPARTAMENTO DE SEGURANÇA CLIMÁTICA",
+      "SEMAM-017 - DIVISÃO DE EDUCAÇÃO AMBIENTAL",
+      "SEMAM-016 - DIVISÃO DE LICENCIAMENTO AMBIENTAL",
+      "SEMAM-005 - DIVISAO DE PARQUES ECOLOGICOS",
+      "SEMAM-020 - DIVISÃO DE POLÍTICAS PARA O BEM-ESTAR ANIMAL",
+      "SEMAM-019 - DIVISÃO DE SEGURANÇA CLIMÁTICA",
+      "SEMAM-024 - FUNDO MUNICIPAL DO MEIO AMBIENTE",
+      "SEMAM-011 - GABINETE DO SECRETÁRIO",
+      "SEMAM-013 - SECRETARIA ADJUNTA",
+      "SEMAM-015 - SERVIÇO DE ACOMPANHAMENTO DE COLETA SELETIVA, RESÍDUOS SÓLIDOS E LOGÍSTICA REVERSA",
+      "SEMAM-014 - SERVIÇO DE APOIO AOS CONSELHOS E FUNDOS MUNICIPAIS",
+      "SEMAM-007 - SERVICO DE EXPEDIENTE (SEMAM)",
+      "SEMAM-009 - SERVICO DE PARQUES ECOLOGICOS",
+      "SEMAM-010 - SERVICO DE UNIDADES DE CONSERVACAO",
+      "SEMAM-008 - SERVICO DO PARQUE ECOLOGICO COTIA-PARA"
+    ]
+  },
+  {
+    "nome": "SEMOB - SECRETARIA MUNICIPAL DE OBRAS E DESENVOLVIMENTO URBANO",
+    "setores": [
+      "SEMOB-001 - ASSES RELAÇÕES DE GOVERNO (OBRAS)",
+      "SEMOB-022 - DEPARTAMENTO DE DESENVOLVIMENTO URBANO",
+      "SEMOB-002 - DEPARTAMENTO DE INFRAESTRUTURA",
+      "SEMOB-003 - DEPARTAMENTO DE OBRAS PUBLICAS",
+      "SEMOB-004 - DIVISÃO DE APROV DE PROJETOS",
+      "SEMOB-005 - DIVISAO DE CONTROLE DAS INFORMACOES",
+      "SEMOB-006 - DIVISÃO DE CONTROLE DE CONTRATOS",
+      "SEMOB-007 - DIVISAO DE DESENVOLVIMENTO SOCIO ECONOMICO",
+      "SEMOB-008 - DIVISAO DE DESENVOLVIMENTO URBANO",
+      "SEMOB-009 - DIVISAO DE OBRAS",
+      "SEMOB-026 - GABINETE DO SECRETÁRIO DE OBRAS",
+      "SEMOB-010 - SECRETARIA ADJUNTA (OBRAS E DESENVOLVIMENTO URBANO)",
+      "SEMOB-012 - SERV ANAL PROJ COM E RES (SAP-CR)",
+      "SEMOB-013 - SERV FISC OBRAS PART E INDUSTRIAIS",
+      "SEMOB-014 - SERVICO DE ANALISE IMPLANTACAO E GERENCIAMENTO DAS POLITICAS URBANAS",
+      "SEMOB-027 - SERVIÇO DE ANÁLISE PARA APROVAÇÃO DE PROJETOS INDUSTRIAIS (SAP-IN)",
+      "SEMOB-015 - SERVICO DE CADASTRO",
+      "SEMOB-016 - SERVIÇO DE CADASTRO E EMPLACAMENTO",
+      "SEMOB-023 - SERVICO DE CONTROLE DE INFORMACOES",
+      "SEMOB-024 - SERVICO DE DESENV URBANO E INDUSTRIAL",
+      "SEMOB-025 - SERVICO DE DESENVOLVIMENTO SOCIO ECONOMI",
+      "SEMOB-018 - SERVICO DE EXPEDIENTE DE INFRA-ESTRUTURA",
+      "SEMOB-017 - SERVICO DE EXPEDIENTE (OBRAS E DESENVOLVIMENTO URBANO)",
+      "SEMOB-019 - SERVICO DE FISCALIZAÇÃO OBRAS MUNICIPAIS",
+      "SEMOB-020 - SERVICO DE ORCAMENTO E MEDICAO DE OBRAS MUNICIPAIS",
+      "SEMOB-021 - SERVICO DE PATRIMONIO HISTORICO CULTURAL"
+    ]
+  },
+  {
+    "nome": "SEPLAN - SECRETARIA MUNICIPAL DE PLANEJAMENTO",
+    "setores": [
+      "SEPLAN-001 - ASSES RELAÇÕES DE GOVERNO (PLANEJAMENTO)",
+      "SEPLAN-008 - DEPARTAMENTO DE CAPTAÇÃO DE RECURSOS",
+      "SEPLAN-002 - DEPARTAMENTO DE ORÇAMENTO",
+      "SEPLAN-003 - DEPARTAMENTO DE ORÇAMENTO PARTICIPATIVO",
+      "SEPLAN-010 - GABINETE DO SECRETÁRIO DE PLANEJAMENTO",
+      "SEPLAN-009 - SECRETARIA ADJUNTA SEPLAN",
+      "SEPLAN-005 - SERVIÇO DE CAPTAÇÃO DE RECURSOS",
+      "SEPLAN-006 - SERVICO DE EXPEDIENTE (PLANEJAMENTO)",
+      "SEPLAN-011 - SERVIÇO DE ORÇAMENTO",
+      "SEPLAN-007 - SERVIÇO DE ORÇAMENTO PARTICIPATIVO"
+    ]
+  },
+  {
+    "nome": "SMS - SECRETARIA MUNICIPAL DE SAUDE",
+    "setores": [
+      "SMS-073 - AMBULATÓRIO",
+      "SMS-069 - ASSESSORIA DE RELAÇÕES DE GOVERNO/SMS",
+      "SMS-074 - CAPS INFANTOJUVENIL",
+      "SMS-001 - DEPARTAMENTO ADM E FINANCEIRO (SAUDE)",
+      "SMS-002 - DEPARTAMENTO DE ATENCAO A SAUDE",
+      "SMS-003 - DEPARTAMENTO DE VIGILANCIA EM SAUDE",
+      "SMS-004 - DEPTO DE ATENCAO HOSP URGENCIA E EMERG",
+      "SMS-005 - DIV REGULAÇÃO, AVAL CONTR E AUDIT (SAUDE",
+      "SMS-006 - DIVISAO DE ADM E FINANÇAS (SAUDE)",
+      "SMS-007 - DIVISÃO DE ASSISTENCIA FARMACEUTICA",
+      "SMS-008 - DIVISAO DE ATENCAO BASICA",
+      "SMS-009 - DIVISAO DE ESPECIALIDADES",
+      "SMS-010 - DIVISÃO DE GESTÃO DE PESSOAS (SAUDE)",
+      "SMS-011 - DIVISÃO DE PRONTO SOCORROS",
+      "SMS-012 - DIVISÃO DE SAUDE MENTAL",
+      "SMS-013 - DIVISÃO DE UNIDADE DE PRONTO ATENDIMENTO",
+      "SMS-014 - DIVISAO SERV DE ATEND MOVEL DE URGENCIA",
+      "SMS-068 - GABINETE DO SECRETÁRIO DE SAÚDE",
+      "SMS-075 - NÚCLEO DE EDUCAÇÃO PERMANENTE DA SAÚDE",
+      "SMS-015 - SECRETARIA ADJUNTA (SAUDE)",
+      "SMS-017 - SERV ATENÇÃO PSICOSSOCIAL ALCOOL E DROGAS",
+      "SMS-018 - SERV DE ATENÇÃO INTEGRAL A SAUDE IDOSO",
+      "SMS-019 - SERV DE ATENÇAO INTEGRAL A SAUDE MULHER",
+      "SMS-021 - SERV DE COORD DA UBS - ADRIANO DA S GOUL",
+      "SMS-022 - SERV DE COORD DA UBS - ANTONIO JOSE DA C",
+      "SMS-023 - SERV DE COORD DA UBS - ILHA CARAGUATA",
+      "SMS-024 - SERV DE COORD DA UBS - JARDIM NOVA REPUB",
+      "JD.CASQUEIRO - SERV DE COORD DA UBS",
+      "SMS-026 - SERV DE COORD DA UBS - MARIO COVAS",
+      "SMS-027 - SERV DE COORD DA UBS - PARQUE DOS TRABAL",
+      "SMS-020 - SERV DE COORD DA UBS - VILA DOS PESCADORES",
+      "SMS-028 - SERV DE COORD DA UBS - VILA ESPERANCA",
+      "SMS-029 - SERV DE COORD DA UBS - VILA NATAL",
+      "SMS-030 - SERV DE COORD DA UBS - VILA NOVA",
+      "SMS-031 - SERV DE COORD DA UBS - VILA SAO JOSE",
+      "SMS-032 - SERV DE COORD DA USF - AGUA FRIA",
+      "SMS-033 - SERV DE COORD DA USF - COTA 200",
+      "SMS-034 - SERV DE COORD DA USF - COTA 95",
+      "SMS-035 - SERV DE COORD DA USF - MORRO DO INDIO",
+      "PILOES - SERV DE COORD DA USF",
+      "SMS-037 - SERV DE COORD DA USF - VALE VERDE",
+      "SMS-038 - SERV DE ESPECIALIDADES ODONTOLOGICAS",
+      "SMS-039 - SERV DE INFOR E EDUCAÇÃO EM SAUDE",
+      "SMS-040 - SERV DE REF EM SAUDE DO TRABALHADOR",
+      "SMS-041 - SERVIÇO ADM DA UNIDADE DE PRONTO ATEND",
+      "SMS-042 - SERVIÇO ADM DE PRONTO SOCORROS",
+      "SMS-043 - SERVIÇO ADM DO SAMU",
+      "SMS-044 - SERVICO AMBULATORIAL DE ESPECIALIDADES",
+      "SMS-045 - SERVIÇO DE ALMOXARIFADO (SAUDE)",
+      "SMS-046 - SERVIÇO DE ATENÇÃO PSICOSSOCIAL",
+      "SMS-047 - SERVIÇO DE ATEND DOENÇAS TRANSMISSIVEIS",
+      "SMS-071 - SERVIÇO DE ATENDIMENTO DOMICILIAR",
+      "SMS-048 - SERVICO DE CONTROLE DE ZOONOSES",
+      "SMS-070 - SERVIÇO DE COORD DA UBS",
+      "SMS-049 - SERVIÇO DE ENFERMAGEM DA UNID DE PA",
+      "SMS-050 - SERVIÇO DE ENFERMAGEM SAMU",
+      "SMS-051 - SERVICO DE ESPECIALIDADES PEDIATRICAS",
+      "SMS-052 - SERVICO DE EXPEDIENTE (SAUDE)",
+      "SMS-053 - SERVIÇO DE GESTÃO DE CONVENIOS (SAUDE)",
+      "SMS-054 - SERVIÇO DE GESTÃO DO FDO MUNIC SAUDE",
+      "SMS-055 - SERVIÇO DE MANUTENÇÃO (SAUDE)",
+      "SMS-056 - SERVIÇO DE PATRIMONIO (SAUDE)",
+      "SMS-057 - SERVIÇO DE PLANTÃO DE ENFERMAGEM PS",
+      "SMS-072 - SERVIÇO DE TRANSPORTE SANITÁRIO",
+      "SMS-058 - SERVICO DE VIGILANCIA EPIDEMIOLOGICA",
+      "SMS-059 - SERVICO DE VIGILANCIA SANITARIA",
+      "SMS-062 - SERVIÇO MEDICO DA UNIDADE DE PRONTO ATENDIMENTO",
+      "SMS-063 - SERVIÇO MEDICO DE PRONTO SOCORROS",
+      "SMS-060 - SERVIÇO MEDICO SAMU",
+      "SMS-061 - SERVIÇO OPERACIONAL DO SAMU"
+    ]
+  },
+  {
+    "nome": "SETUR - SECRETARIA MUNICIPAL DE TURISMO",
+    "setores": [
+      "SETUR-007 - ASSESSORIA DE RELAÇÕES DE GOVERNO/ SETUR",
+      "SETUR-001 - DEPARTAMENTO DE TURISMO",
+      "SETUR-006 - GABINETE DO SECRETÁRIO DE TURISMO",
+      "TURISMO - SECRETARIA ADJUNTA",
+      "SETUR-003 - SERVICO DE EXPEDIENTE (TURISMO)",
+      "SETUR-005 - SERVICO DE TURISMO",
+      "SETUR-004 - SERVIÇO DO PARQUE ANILINAS",
+      "SETUR-009 - SERVIÇO DO PARQUE ANILINAS"
+    ]
+  }
+]
+};
+</script>
+<script>/* PDF A4 paisagem, sem dependências. A imagem de alta resolução preserva a fonte e o layout do navegador. */
+window.gerarPDF = async function(dados) {
+  const W=1123,H=794,M=30,R=W-M, azul='#315c94';
+  const canvas=document.createElement('canvas'); canvas.width=W*3; canvas.height=H*3;
+  const c=canvas.getContext('2d'); c.scale(3,3);
+  c.fillStyle='white';c.fillRect(0,0,W,H);
+  const font=(size=15,bold=false,italic=false,family='Calibri, Carlito, Arial, sans-serif')=>{c.font=`${italic?'italic ':''}${bold?'bold ':''}${size}px ${family}`;};
+  const line=(x,y,x2,y2)=>{c.strokeStyle='#000';c.lineWidth=1;c.beginPath();c.moveTo(x,y);c.lineTo(x2,y2);c.stroke();};
+  const text=(s,x,y,opts={})=>{font(opts.size||15,opts.bold,opts.italic,opts.family);c.fillStyle=opts.color||'#000';c.textBaseline='top';c.textAlign=opts.align||'left';c.fillText(s,x,y);};
+  function wrap(s,maxWidth){const out=[];let current='';for(const word of String(s).split(/\s+/)){let v=current?current+' '+word:word;if(c.measureText(v).width<=maxWidth){current=v;continue;}if(current){out.push(current);current='';}let rest=word;while(c.measureText(rest).width>maxWidth){let i=1;while(i<rest.length&&c.measureText(rest.slice(0,i+1)).width<=maxWidth)i++;out.push(rest.slice(0,i));rest=rest.slice(i);}current=rest;}if(current)out.push(current);return out.length?out:[''];}
+  function paragraph(s,x,y,width,opts={}){font(opts.size||15,opts.bold,opts.italic,opts.family);const lines=wrap(s,width);for(const l of lines){text(l,x,y,opts);y+=(opts.size||15)+3;}return y;}
+  const logo=document.getElementById('logo');if(!logo.complete)await logo.decode();if(!logo.naturalWidth)throw Error('Não foi possível carregar o logotipo.');
+  let y=0;
+  function render(){
+    y=18;const logoW=280,logoH=logoW*logo.naturalHeight/logo.naturalWidth;c.drawImage(logo,(W-logoW)/2,y,logoW,logoH);y+=logoH+8;
+    text('TERMO DE RESPONSABILIDADE',W/2,y,{bold:true,align:'center',family:'Verdana, Calibri, sans-serif'});y+=19;
+    text('CADASTRO DE USUÁRIO DO E-MAIL CORPORATIVO',W/2,y,{bold:true,align:'center',family:'Verdana, Calibri, sans-serif'});y+=28;
+    text('Informe a matrícula do usuário:',M,y);c.strokeStyle='#000';c.strokeRect(M+218,y-3,126,22);text(dados.matricula,M+281,y,{bold:true,color:azul,align:'center'});text('Ex.: 12345, EST9000123 ou CAMP1234',M+355,y,{size:13});y+=27;
+    text('OBRIGATÓRIO QUE OS CAMPOS SEJAM DIGITADOS',M,y,{bold:true});y+=22;
+    const rows=[['Nome (*):',dados.nome],['CPF (*):',dados.cpf],['Órgão de Lotação (*):',dados.lotacao[0]],['Setor (*):',dados.lotacao[1]],['Função (*):',dados.funcao],['Telefone para contato (*):',dados.telefone]];
+    function row(label,value){font(15,true);const lines=wrap(value,R-M-220);const h=Math.max(25,lines.length*18+8);c.strokeStyle='#000';c.strokeRect(M,y,R-M,h);line(M+205,y,M+205,y+h);text(label,M+6,y+5);lines.forEach((l,i)=>text(l,M+212,y+5+i*18,{bold:true,color:azul}));y+=h;}
+    rows.forEach(r=>row(...r));y+=15;
+    text('Responsabilidades:',M,y,{bold:true});y+=20;
+    for(const p of document.querySelectorAll('.clausula'))y=paragraph(p.textContent,M,y,R-M)+7;
+    text('O Decreto Municipal acima citado encontra-se disponível na íntegra em:',M,y);y+=18;
+    text('http://qr.cubatao.sp.gov.br/dgtt/nps',M,y,{color:'#0000ff'});font();line(M,y+15,M+c.measureText('http://qr.cubatao.sp.gov.br/dgtt/nps').width,y+15);y+=23;
+    y=paragraph(document.querySelector('.declaracao strong').textContent,M,y,R-M,{bold:true})+11;
+    row('Nome do Chefe do setor (*):',dados.chefeNome);row('Matrícula do Chefe (*):',dados.chefeMatricula);row('CPF do Chefe (*):',dados.chefeCpf);y+=12;
+    text('Cubatão, '+dados.data,R,y,{bold:true,color:azul,align:'right'});y+=48;
+    line((W-420)/2,y,(W+420)/2,y);y+=5;text('Assinatura do Usuário',W/2,y,{align:'center'});y+=25;
+    const start=y;y=paragraph('Observações:',M+7,y+5,R-M-14,{size:13,italic:true});y=paragraph('Todos os campos obrigatórios devem ser preenchidos corretamente e não serão aceitos termos sem assinatura do usuário.',M+7,y,R-M-14,{size:13,italic:true})+5;c.strokeStyle='#000';c.strokeRect(M,start,R-M,y-start);
+  }
+  // Mede a altura antes da renderização final; conteúdo longo é ajustado à área imprimível.
+  render();const scale=Math.min(1,(H-20)/y);if(scale<0.85){const error=new Error("Modelo não comporta os dados");error.code="PDF_LAYOUT";throw error;}c.setTransform(3,0,0,3,0,0);c.fillStyle='#fff';c.fillRect(0,0,W,H);c.translate((W-W*scale)/2,0);c.scale(scale,scale);render();
+  const image=new Uint8Array(await (await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Falha na imagem do PDF.')),'image/jpeg',0.96))).arrayBuffer());
+  const enc=new TextEncoder(), chunks=[], offsets=[0];let pos=0;
+  function add(x){const b=typeof x==='string'?enc.encode(x):x;chunks.push(b);pos+=b.length;}
+  function obj(n,content){offsets[n]=pos;add(`${n} 0 obj\n`);add(content);add('\nendobj\n');}
+  add('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,'<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  obj(3,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>');
+  offsets[4]=pos;add(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${image.length} >>\nstream\n`);add(image);add('\nendstream\nendobj\n');
+  const stream='q\n841.89 0 0 595.28 0 0 cm\n/Im0 Do\nQ\n';obj(5,`<< /Length ${enc.encode(stream).length} >>\nstream\n${stream}endstream`);
+  const xref=pos;add('xref\n0 6\n0000000000 65535 f \n');for(let i=1;i<=5;i++)add(String(offsets[i]).padStart(10,'0')+' 00000 n \n');add(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(chunks,{type:'application/pdf'});
+};
+</script>
+<script>'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const config = window.PMC_CONFIG;
+  const form = $('termo');
+  const fields = [...form.querySelectorAll('input,select')];
+  const digits = value => value.replace(/\D/g, '');
+  const normalize = value => value.normalize('NFC').trim().replace(/\s+/g, ' ').toLocaleUpperCase('pt-BR');
+  const formats = {
+    servidor: {prefix: '', count: 5, pattern: /^\d{5}$/, example: '12345'},
+    estagiario: {prefix: 'EST9000', count: 3, pattern: /^\d{3}$/, example: '123'},
+    aprendiz: {prefix: 'CAMP', count: 4, pattern: /^\d{4}$/, example: '1234'}
+  };
+  let snapshot = null, busy = false;
+  const status = (id, message) => { $(id).textContent = message; };
+  const dateNow = () => new Intl.DateTimeFormat('pt-BR', {timeZone:'America/Sao_Paulo', day:'2-digit', month:'2-digit', year:'numeric'}).format(new Date());
+  function showDate(value = dateNow()) {
+    $('data').textContent = value;
+    $('data').dateTime = value.split('/').reverse().join('-');
+  }
+  function options(id, items, placeholder) {
+    $(id).replaceChildren(new Option(placeholder, ''), ...items.map((item, i) => new Option(typeof item === 'string' ? item : item.nome, String(i))));
+  }
+  function selected(items, id) {
+    const value = $(id).value;
+    return /^\d+$/.test(value) ? items[Number(value)] ?? null : null;
+  }
+  function lotacao() {
+    const orgao = selected(config.lotacoes, 'orgao');
+    const setor = selected(orgao?.setores || [], 'setor');
+    return orgao && setor ? [orgao.nome, setor] : null;
+  }
+  function mostrarSelecao(id) {
+    const el=$(id), preview=$(id+'Texto');
+    const text=el.value ? el.selectedOptions[0]?.textContent || '' : '';
+    preview.textContent=text;preview.hidden=!text;
+    // Only display the full description if the closed native select clips it.
+    if(text){const canvas=document.createElement('canvas'),context=canvas.getContext('2d');const style=getComputedStyle(el);context.font=`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;preview.hidden=context.measureText(text).width<=el.clientWidth-38;}
+  }
+  function atualizarSetores(announce = true) {
+    const orgao = selected(config.lotacoes, 'orgao');
+    const setores = orgao?.setores || [];
+    options('setor', setores, orgao ? (setores.length ? 'Selecione o setor' : 'Nenhum setor cadastrado') : 'Selecione o órgão primeiro');
+    $('setor').disabled = !setores.length;
+    mostrarSelecao('orgao');mostrarSelecao('setor');
+    if (announce) status('campoStatus', orgao ? `${setores.length} setor(es) disponível(is). ${setores.length ? 'Selecione o setor.' : 'Consulte a unidade responsável antes de emitir.'}` : 'Selecione primeiro o órgão.');
+  }
+  function cpfMask(value) {
+    if (!/^[\d.\s-]*$/.test(value)) return value;
+    const n = digits(value);
+    if (n.length > 11) return value;
+    return n.slice(0,3)+(n.length>3?'.'+n.slice(3,6):'')+(n.length>6?'.'+n.slice(6,9):'')+(n.length>9?'-'+n.slice(9):'');
+  }
+  function validCPF(value) {
+    if (!/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(value)) return false;
+    const n = digits(value);
+    if (/^(\d)\1{10}$/.test(n)) return false;
+    for (let k=9;k<=10;k++) {
+      let sum=0;
+      for(let i=0;i<k;i++) sum+=Number(n[i])*(k+1-i);
+      if((sum*10%11)%10!==Number(n[k]))return false;
+    }
+    return true;
+  }
+  function phoneMask(value) {
+    if (!/^[\d()\s-]*$/.test(value)) return value;
+    const n=digits(value);
+    if(n.length>11)return value;
+    if(n.length<=2)return n?'('+n:'';
+    const r=n.slice(2),cut=r.length===9?5:4;
+    return `(${n.slice(0,2)}) ${r.slice(0,cut)}${r.length>cut?'-'+r.slice(cut):''}`;
+  }
+  // Preserve the position relative to digits while masks add punctuation.
+  function bindMask(id, formatter, numeric = false) {
+    const input=$(id);
+    function apply(event) {
+      if(event?.isComposing)return;
+      const old=input.value, pos=input.selectionStart ?? old.length;
+      const next=formatter(old);
+      if(next===old)return;
+      let cursor=next.length;
+      if(pos<old.length) {
+        if(numeric){const count=digits(old.slice(0,pos)).length;cursor=0;let seen=0;while(cursor<next.length&&seen<count){if(/\d/.test(next[cursor]))seen++;cursor++;}}
+        else cursor=formatter(old.slice(0,pos)).length;
+      }
+      input.value=next;
+      input.setSelectionRange(Math.min(cursor,next.length),Math.min(cursor,next.length));
+    }
+    input.addEventListener('input',apply);
+    input.addEventListener('compositionend',apply);
+  }
+  function formatMatricula(value) {
+    const f=formats[$('vinculo').value];
+    if(!f)return value;
+    let raw=value.trim();
+    if(f.prefix&&raw.toUpperCase().startsWith(f.prefix))raw=raw.slice(f.prefix.length);
+    // Leave malformed or overlong values visible; validation must reject them, not truncate.
+    if(!/^\d*$/.test(raw)||raw.length>f.count)return value;
+    return raw;
+  }
+  function formatChefeMatricula(value) {
+    if (!/^\d*(?:\/\d*)?$/.test(value)) return value;
+    const n = digits(value);
+    if (n.length === 6) return n.slice(0,5) + '/' + n.slice(5);
+    // Preserve other numeric identifiers and zeros; remove a mask separator when editing.
+    if (/^\d{5}\/\d*$/.test(value)) return n;
+    return value;
+  }
+  function configurarMatricula() {
+    const f=formats[$('vinculo').value],input=$('matricula');
+    input.value=''; input.setCustomValidity(''); input.removeAttribute('aria-invalid');
+    input.disabled=!f;
+    $('prefixo').hidden=!f?.prefix; $('prefixo').textContent=f?.prefix||'';
+    input.placeholder=f?.example||'Selecione o vínculo';
+    status('exemplo-matricula',f?(f.prefix?`Prefixo fixo ${f.prefix}. Digite ${f.example} (${f.count} dígitos).`:`Digite ${f.example} (exatamente ${f.count} dígitos, sem prefixo).`):'Selecione o vínculo para informar a matrícula.');
+  }
+  function invalidate() {
+    if(!snapshot)return;
+    snapshot=null;
+    status('geracaoStatus','Dados alterados. Gere e assine um novo PDF antes de enviar por e-mail.');
+  }
+  function invalid(id,message) {
+    const el=$(id);el.setCustomValidity(message);el.setAttribute('aria-invalid','true');
+    el.reportValidity();return false;
+  }
+  function validate() {
+    fields.forEach(e=>{e.setCustomValidity('');e.removeAttribute('aria-invalid');});
+    if(!form.reportValidity())return false;
+    const f=formats[$('vinculo').value];
+    if(!f)return invalid('vinculo','Selecione Servidor, Estagiário ou Aprendiz.');
+    if(!f.pattern.test($('matricula').value))return invalid('matricula',(f.prefix?`Informe a matrícula no formato ${f.example}, sem repetir o prefixo ${f.prefix}.`:`Informe exatamente ${f.count} dígitos, sem prefixo, barra ou dígito adicional.`));
+    for(const id of ['nome','funcao','chefeNome']) {
+      const value=normalize($(id).value);
+      if(!value || !/\p{L}/u.test(value))return invalid(id,'Informe um texto com pelo menos uma letra.');
+      if(value.length>160)return invalid(id,'Use até 160 caracteres; nenhum texto será cortado automaticamente.');
+      if(/[\p{Cc}]/u.test(value))return invalid(id,'Remova caracteres de controle.');
+      $(id).value=value;
+    }
+    if(!lotacao())return invalid('orgao','Selecione um órgão e um setor válido. Se não houver setores, consulte a unidade responsável.');
+    for(const id of ['cpf','chefeCpf'])if(!validCPF($(id).value))return invalid(id,'Informe um CPF válido com 11 dígitos.');
+    if(!/^\(\d{2}\) \d{4,5}-\d{4}$/.test($('telefone').value))return invalid('telefone','Informe o DDD e telefone com 8 ou 9 dígitos.');
+    if(!/^(?:\d{1,5}|\d{7,30}|\d{5}\/\d)$/.test($('chefeMatricula').value))return invalid('chefeMatricula','Informe uma matrícula numérica (até 30 dígitos); seis dígitos serão formatados como 12345/6.');
+    return true;
+  }
+  function getData() {
+    const d={};
+    for(const id of ['nome','matricula','cpf','funcao','telefone','chefeNome','chefeMatricula','chefeCpf'])d[id]=$(id).value;
+    d.matricula=formats[$('vinculo').value].prefix+d.matricula;
+    return {...d,vinculo:$('vinculo').value,lotacao:lotacao(),data:dateNow()};
+  }
+  function lock(controls) {
+    const previous=controls.map(e=>e.disabled);
+    controls.forEach(e=>e.disabled=true);
+    return ()=>controls.forEach((e,i)=>e.disabled=previous[i]);
+  }
+  // Prevent native submission even if initialization fails; the HTML also disables it via CSP.
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();if(busy||!validate())return;
+    busy=true;
+    const unlock=lock([...fields,$('gerar')]);
+    form.setAttribute('aria-busy','true');status('geracaoStatus','Gerando PDF…');
+    try {
+      const data=getData();
+      const pdf=await window.gerarPDF(data);
+      const url=URL.createObjectURL(pdf),a=document.createElement('a');
+      try {a.href=url;a.download='Termo_Responsabilidade_Email.pdf';document.body.append(a);a.click();}
+      finally {a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+      snapshot=data;showDate(data.data);
+      status('geracaoStatus','PDF gerado. Assine o documento baixado e envie-o por e-mail conforme as instruções abaixo.');
+    } catch(error) {
+      status('geracaoStatus',error?.code==='PDF_LAYOUT'?'Os dados não cabem no modelo com legibilidade adequada. Nenhum PDF foi emitido. Consulte a unidade responsável; não abrevie dados oficiais.':'Não foi possível gerar o PDF. Seus dados foram mantidos; tente novamente.');
+    } finally {unlock();form.removeAttribute('aria-busy');busy=false;}
+  });
+  async function copiar(id, label, button) {
+    const field=$(id), value=field.value;
+    let copied=false;
+    try {if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(value);copied=true;}} catch(error) {/* Use fallback for local files or denied permission. */}
+    if(!copied){
+      try {field.focus();field.select();field.setSelectionRange(0,value.length);copied=document.execCommand('copy');}catch(error){copied=false;}
+    }
+    if(copied){button.focus();status('copiaStatus',label+' copiado.');}
+    else {field.focus();field.select();status('copiaStatus','Não foi possível copiar automaticamente. O texto está selecionado; use Ctrl+C ou a opção Copiar do dispositivo.');}
+  }
+  $('copiar-email').addEventListener('click',event=>copiar('email-destino','E-mail',event.currentTarget));
+  $('copiar-assunto').addEventListener('click',event=>copiar('email-assunto','Assunto',event.currentTarget));
+  // Fail closed when configuration or generator is unavailable.
+  if(!config||!Array.isArray(config.lotacoes)||!config.lotacoes.length||typeof window.gerarPDF!=='function'){
+    status('geracaoStatus','Formulário indisponível. Recarregue a página ou consulte a unidade responsável.');return;
+  }
+  options('orgao',config.lotacoes,'Selecione o órgão');atualizarSetores(false);
+  $('orgao').addEventListener('change',()=>atualizarSetores());
+  $('setor').addEventListener('change',()=>mostrarSelecao('setor'));
+  if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(()=>{mostrarSelecao('orgao');mostrarSelecao('setor');});observer.observe($('orgao'));observer.observe($('setor'));}
+  $('vinculo').addEventListener('change',configurarMatricula);configurarMatricula();
+  ['nome','funcao','chefeNome'].forEach(id=>bindMask(id,v=>v.toLocaleUpperCase('pt-BR')));
+  ['cpf','chefeCpf'].forEach(id=>bindMask(id,cpfMask,true));
+  bindMask('telefone',phoneMask,true);bindMask('matricula',formatMatricula,true);
+  bindMask('chefeMatricula',formatChefeMatricula,true);
+  form.addEventListener('input',event=>{event.target.setCustomValidity?.('');event.target.removeAttribute('aria-invalid');invalidate();showDate();});
+  form.addEventListener('change',event=>{event.target.setCustomValidity?.('');event.target.removeAttribute('aria-invalid');invalidate();showDate();});
+  form.addEventListener('invalid',event=>{event.target.setAttribute('aria-invalid','true');status('geracaoStatus',`${event.target.labels?.[0]?.textContent||'Campo'} ${event.target.validationMessage}`);},true);
+  showDate();
+  $('gerar').disabled=false;
+})();
+</script>
 </body></html>
