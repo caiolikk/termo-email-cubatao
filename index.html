@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZXP81v+yUXERup8vOvl5pT4BquDPMZ7zDr0Z1HBaNCc=' 'sha256-ALg5SXK/mjgJylCrgrtO+btnxQODU6xaaLqfQuwyHSE=' 'sha256-HnzTvmYBM1RDSgzjfoKP1zCHqMXWUn22JxJ+AHRjQ94='; style-src 'sha256-t0P6Ve1ToUba3Z1DupbSjK8Kx72YEzzsThPhSDVOrzM='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZXP81v+yUXERup8vOvl5pT4BquDPMZ7zDr0Z1HBaNCc=' 'sha256-ALg5SXK/mjgJylCrgrtO+btnxQODU6xaaLqfQuwyHSE=' 'sha256-e/AijLBK9dXexva8/i1lERL6UMpwnuef339S/d8OUrU='; style-src 'sha256-t0P6Ve1ToUba3Z1DupbSjK8Kx72YEzzsThPhSDVOrzM='; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Termo de Responsabilidade | Prefeitura de Cubatão</title>
 <meta name="application-name" content="termo-email-cubatao">
 <style>:root{font-family:Calibri,Carlito,Arial,sans-serif;color:#000;background:#eee;font-size:16px;--azul:#315c94;--borda:#000}
@@ -56,7 +56,7 @@ button{max-width:100%;white-space:normal;overflow-wrap:anywhere}button:not(:disa
 </div>
 <div class="chefia" data-setorial hidden><h2 class="grupo-titulo">Dados do chefe do setor</h2>
 <div class="linha"><label for="chefeNome">Nome do Chefe do setor (*):</label><input id="chefeNome" name="chefeNome" required disabled autocapitalize="characters"></div>
-<div class="linha"><label for="chefeMatricula">Matrícula do Chefe (*):</label><input id="chefeMatricula" name="chefeMatricula" required disabled inputmode="numeric" placeholder="12345/6"></div>
+<div class="linha"><label for="chefeMatricula">Matrícula do Chefe (*):</label><input id="chefeMatricula" name="chefeMatricula" required disabled inputmode="numeric" placeholder="12345" title="Informe exatamente 5 dígitos, sem prefixo ou barra"></div>
 <div class="linha"><label for="chefeCpf">CPF do Chefe (*):</label><input id="chefeCpf" name="chefeCpf" required disabled inputmode="numeric" placeholder="000.000.000-00"></div>
 </div>
 <section class="responsabilidades"><h2>Responsabilidades:</h2>
@@ -954,14 +954,6 @@ window.gerarPDF = async function(dados) {
     if(!/^\d*$/.test(raw)||raw.length>f.count)return value;
     return raw;
   }
-  function formatChefeMatricula(value) {
-    if (!/^\d*(?:\/\d*)?$/.test(value)) return value;
-    const n = digits(value);
-    if (n.length === 6) return n.slice(0,5) + '/' + n.slice(5);
-    // Preserve other numeric identifiers and zeros; remove a mask separator when editing.
-    if (/^\d{5}\/\d*$/.test(value)) return n;
-    return value;
-  }
   function configurarMatricula() {
     const f=formats[$('vinculo').value],input=$('matricula');
     input.value=''; input.setCustomValidity(''); input.removeAttribute('aria-invalid');
@@ -1018,7 +1010,7 @@ window.gerarPDF = async function(dados) {
     const email=$('email').value.trim();
     if(email.length>254||!/^([^\s@]+)@([^\s@.]+(?:\.[^\s@.]+)+)$/.test(email))return invalid('email','Informe um e-mail corporativo válido.');
     $('email').value=email;
-    if(setorial&&!/^(?:\d{1,5}|\d{7,30}|\d{5}\/\d)$/.test($('chefeMatricula').value))return invalid('chefeMatricula','Informe uma matrícula numérica (até 30 dígitos); seis dígitos serão formatados como 12345/6.');
+    if(setorial&&!formats.servidor.pattern.test($('chefeMatricula').value))return invalid('chefeMatricula','Informe exatamente 5 dígitos, sem prefixo, barra ou dígito adicional.');
     return true;
   }
   function getData() {
@@ -1075,7 +1067,6 @@ window.gerarPDF = async function(dados) {
   ['nome','funcao','chefeNome'].forEach(id=>bindMask(id,v=>v.toLocaleUpperCase('pt-BR')));
   ['cpf','chefeCpf'].forEach(id=>bindMask(id,cpfMask,true));
   bindMask('telefone',phoneMask,true);bindMask('matricula',formatMatricula,true);
-  bindMask('chefeMatricula',formatChefeMatricula,true);
   form.addEventListener('input',event=>{event.target.setCustomValidity?.('');event.target.removeAttribute('aria-invalid');invalidate();showDate();});
   form.addEventListener('change',event=>{event.target.setCustomValidity?.('');event.target.removeAttribute('aria-invalid');invalidate();showDate();});
   form.addEventListener('invalid',event=>{event.target.setAttribute('aria-invalid','true');status('geracaoStatus',`${event.target.labels?.[0]?.textContent||'Campo'} ${event.target.validationMessage}`);},true);

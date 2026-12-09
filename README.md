@@ -4,7 +4,7 @@ Branch `html-email`. Abra `index.html` no navegador ou hospede o arquivo em serv
 
 ## Modalidades
 - **Termo Individual:** vínculo, matrícula, nome, CPF, órgão, setor, função, e-mail corporativo individual e telefone. Somente o usuário assina. Nenhum dado de chefia é exigido ou incluído neste PDF.
-- **Termo Setorial:** órgão, setor, e-mail corporativo do setor, telefone do setor e nome, matrícula e CPF do chefe do setor, que assina como responsável. A matrícula do chefe mantém a máscara anterior.
+- **Termo Setorial:** órgão, setor, e-mail corporativo do setor, telefone do setor e nome, matrícula e CPF do chefe do setor, que assina como responsável. A matrícula do chefe deve conter exatamente cinco dígitos, sem prefixo ou barra, preservando zeros à esquerda.
 - Validação de formato do e-mail; existência da conta e titularidade dependem da verificação institucional. Ao mudar o tipo, e-mail e telefone são limpos para evitar associação indevida.
 - Servidor: cinco dígitos, sem prefixo. Estagiário: EST9000 + três dígitos. Aprendiz: CAMP + quatro dígitos. Preservação de zeros à esquerda.
 - Organograma: 25 órgãos e 593 setores. Nome e função em maiúsculas, CPF validado, seleção dependente, sem checkbox de ciência.
